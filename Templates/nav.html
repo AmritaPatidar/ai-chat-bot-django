@@ -1,0 +1,1042 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AiQuick - AI Art Generator</title>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+
+</head>
+<style>
+  
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    font-family: 'Outfit', sans-serif;
+    /* background: linear-gradient(135deg, #f3e7e9 0%, #e3eeff 100%); */
+    background-image: url(https://www.shutterstock.com/image-vector/abstract-grey-background-dynamic-circle-600nw-2516461845.jpg);
+    background-size: cover;
+    color: #222;
+    overflow-x: hidden;
+  }
+
+  .homee{
+      color: #0a0b0b;
+      text-decoration: none;
+      font-family:'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+      
+  }
+  header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 50px;
+  }
+
+  .logo {
+    font-weight: 700;
+    font-size: 1.5rem;
+  }
+
+  nav ul {
+    list-style: none;
+    display: flex;
+    gap: 30px;
+  }
+
+  .controls {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+  }
+
+  .hero {
+    text-align: center;
+    padding: 80px 20px;
+    position: relative;
+  }
+
+  .hero h1 {
+    font-size: 67px;
+    background: linear-gradient(90deg, #3f3d56, #3b3b98);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-bottom: 20px;
+  }
+
+  .hero p {
+    color: #666;
+    margin-bottom: 30px;
+  }
+
+  .generate-box {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    background: #fff;
+    padding: 10px 20px;
+    border-radius: 30px;
+    width: fit-content;
+    margin: 0 auto 20px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+  }
+
+  .generate-box input {
+    border: none;
+    outline: none;
+    padding: 10px;
+    font-size: 1rem;
+    width: 300px;
+  }
+
+  .generate-box button {
+    background: #000;
+    color: #fff;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 20px;
+    cursor: pointer;
+  }
+
+  .tags {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin-bottom: 60px;
+    flex-wrap: wrap;
+  }
+
+  .tags span {
+    background: #eee;
+    padding: 8px 16px;
+    border-radius: 20px;
+    font-size: 0.9rem;
+  }
+
+  .circle-img {
+    position: absolute;
+    border-radius: 50%;
+    overflow: hidden;
+    border: 5px solid white;
+  }
+
+  .circle-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .partners {
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+
+    flex-wrap: wrap;
+    opacity: 0.7;
+  }
+
+  .partners img {
+    height: 40px;
+  }
+
+  /* From Uiverse.io by alexmaracinaru */ 
+.cta {
+  position: relative;
+  margin: auto;
+  padding: 12px 18px;
+  transition: all 0.2s ease;
+  border: none;
+  background: none;
+  cursor: pointer;
+}
+
+.cta:before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: block;
+  border-radius: 50px;
+  background: #8ba8b1;
+  width: 45px;
+  height: 45px;
+  transition: all 0.3s ease;
+}
+
+.cta span {
+  position: relative;
+  font-family: "Ubuntu", sans-serif;
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  color: #080909;
+}
+
+.cta svg {
+  position: relative;
+  top: 0;
+  margin-left: 10px;
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke: #234567;
+  stroke-width: 2;
+  transform: translateX(-5px);
+  transition: all 0.3s ease;
+}
+
+.cta:hover:before {
+  width: 100%;
+  background: #b1dae7;
+}
+
+.cta:hover svg {
+  transform: translateX(0);
+}
+
+.cta:active {
+  transform: scale(0.95);
+}
+
+
+.blue{
+  height: 300px;
+  width: 60%;
+  border-radius: 50px;
+  
+}
+.blue:hover{
+  margin-top: 60px;
+  height: 500px;
+  width: 100%;
+  
+}
+.bblue{
+  display: flex;
+  justify-content: center;
+  align-items: center;
+ border-radius: 50px;
+  overflow: hidden;
+  position: relative;
+  margin-top: 100px;
+  margin-bottom: 100px;
+  animation: fadeInUp 5s ease forwards;
+  opacity: 0;
+  
+}
+
+
+
+.ai2{
+  display: flex;
+}
+
+.our{
+  color: rgb(187, 56, 78);
+}
+
+.ourt{
+  font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+
+}
+
+/* .second{
+  background-image: url(https://www.shutterstock.com/image-vector/abstract-grey-background-dynamic-circle-600nw-2516461845.jpg);
+  background-size: cover;
+} */
+
+
+
+
+
+  h4 {
+    font-size: 2.5rem;
+    margin-bottom: 10px;
+  }
+
+  .how{
+      font-size: 46px;
+  }
+  p.subtitle {
+    color: #888;
+    margin-bottom: 40px;
+  }
+
+  .cards-container {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    flex-wrap: wrap;
+  }
+
+  .card {
+    background: linear-gradient(to bottom right, #fbe4ff, #f3e5f5);
+    border-radius: 50px;
+    padding: 30px 20px;
+    width: 280px;
+    
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    animation: fadeInUp 1s ease forwards;
+    opacity: 0;
+  }
+
+  .card:nth-child(1) { animation-delay: 0.2s; }
+  .card:nth-child(2) { animation-delay: 0.4s; }
+  .card:nth-child(3) { animation-delay: 0.6s; }
+
+  .card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+  }
+
+  .card img {
+    width: 100%;
+    max-height: 280px;
+    object-fit: contain;
+    margin-bottom: 20px;
+  }
+
+  .card h3 {
+    font-size: 1.2rem;
+    margin-bottom: 10px;
+    color: #111;
+  }
+
+  .card p {
+    color: #555;
+    font-size: 0.95rem;
+  }
+
+  @keyframes fadeInUp {
+    0% {
+      transform: translateY(30px);
+      opacity: 0;
+    }
+    100% {
+      transform: translateY(0);
+      opacity: 1;
+    }
+  }
+
+ 
+    
+    .container {
+      padding: 20px;
+      
+    }
+    
+  
+    
+    .button-grid {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 20px;
+    }
+    
+    .button {
+      background: white;
+      border: 2px solid;
+      border-image: linear-gradient(to right, #6a11cb, #2575fc) 1;
+      padding: 14px 24px;
+      border-radius: 12px;
+      font-size: 16px;
+      cursor: pointer;
+      min-width: 240px;
+      transition: all 0.3s ease;
+    }
+    
+    .button:hover {
+      background: linear-gradient(to right, #6a11cb, #2575fc);
+      color: white;
+    }
+    
+
+
+  .containerr {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      padding: 120px;
+  }
+  
+  .content {
+      flex: 1;
+      max-width: 500px;
+  }
+  
+ 
+  
+ 
+  
+
+  .containerr {
+      display: flex; /* Flexbox enable karne ke liye */
+      align-items: center; /* Image aur text vertically center honge */
+      justify-content: space-between; /* Dono ko alag-alag rakhne ke liye */
+  }
+  .images{
+    height: 200px;
+    
+  
+  }
+  .animated-text {
+      font-size: 2em;
+      color: #ff5733;
+      
+      animation: aiEffect 2s infinite alternate;
+  }
+  
+  @keyframes aiEffect {
+      0% { transform: scale(1); color: #ff5733; }
+      100% { transform: scale(1.2); color: #33ff57; }
+  }
+  video {
+      width: 400px; /* Apni zaroorat ke mutabiq set karein */
+      height: 500px;
+      animation: floatEffect 3s infinite alternate; /* Animation enable karne ke liye */
+  }
+  
+  @keyframes floatEffect {
+      0% { transform: translateY(0px); }
+      100% { transform: translateY(10px); } /* Video halki si floating effect lega */
+  }
+
+  /* ### */
+
+  
+
+   
+
+      .robot-container {
+        position: fixed;
+        right: -200px; /* Initially off-screen */
+        bottom: 80px;
+        width: 220px;
+        height: 300px;
+        transition: right 2s ease-in-out;
+      }
+  
+      .robot-container img {
+        width: 350px;
+        height: auto;
+        height: 200px;
+      }
+
+
+      /* 33333333333 */
+.one{
+  height: 350px;
+   width: 100%;
+}
+
+
+
+
+.logo {
+  font-size: 24px;
+  font-weight: bold;
+}
+
+.social-links {
+  list-style: none;
+  padding: 0;
+}
+
+.social-links li {
+  display: inline;
+  margin: 0 10px;
+}
+
+.social-links a {
+  color: white;
+  font-size: 20px;
+  transition: transform 0.3s ease;
+}
+
+.social-links a:hover {
+  transform: scale(1.2);
+}
+
+#scrollTop {
+  background-color: white;
+  color: blue;
+  border: none;
+  padding: 10px 15px;
+  cursor: pointer;
+  margin-top: 10px;
+  border-radius: 5px;
+  font-weight: bold;
+}
+
+#scrollTop:hover {
+  background-color: lightgray;
+}
+
+
+/* 
+.testimonial-section {
+  padding: 4rem 2rem;
+  text-align: center;
+  background: linear-gradient(135deg, #f5f7fa, #e4ecf3);
+  border-radius: 1.5rem;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.1);
+  max-width: 800px;
+  margin: 4rem auto;
+  height: 300px;
+}
+
+.testimonial-section .quote {
+  font-size: 1.8rem;
+  font-weight: 600;
+  color: #333;
+  margin-bottom: 1rem;
+}
+
+.testimonial-section .subtext {
+  font-size: 1rem;
+  color: #777;
+  margin-bottom: 2rem;
+}
+
+.testimonial-section .awards {
+  display: flex;
+  justify-content: center;
+  gap: 2rem;
+  margin-bottom: 2rem;
+  flex-wrap: wrap;
+}
+
+.testimonial-section .award {
+  background: #fff;
+  padding: 1rem 1.5rem;
+  border-radius: 1rem;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.05);
+  transition: transform 0.3s ease;
+}
+
+.testimonial-section .award:hover {
+  transform: translateY(-5px);
+}
+
+.testimonial-section .laurel {
+  font-size: 1.5rem;
+}
+
+.testimonial-section .label {
+  font-weight: 500;
+  color: #444;
+}
+
+.testimonial-section .rank {
+  font-size: 1.2rem;
+  color: #1a73e8;
+  font-weight: bold;
+}
+
+.testimonial-section .cta-btn {
+  background-color: #1a73e8;
+  color: #fff;
+  padding: 0.8rem 2rem;
+  border: none;
+  border-radius: 999px;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+.testimonial-section .cta-btn:hover {
+  background-color: #155ab6;
+  transform: scale(1.05);
+}
+ */
+
+
+
+ 
+
+.scroll{
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  
+}
+
+.block{
+  border-radius: 180px;
+  height: 200px;
+  width: 100%;
+  margin: 50px;
+  /* box-shadow: 0 0 5px black inset;  */
+}
+
+
+/* .block:nth-child(1){
+  background-color: rgba(205, 201, 198, 0.937);
+
+}
+.block:nth-child(2){
+background-color: rgba(205, 201, 198, 0.937);    width: 300px;
+}
+.block:nth-child(3){
+background-color: rgba(205, 201, 198, 0.937);}
+
+.block:nth-child(4){
+background-color: rgba(205, 201, 198, 0.937);
+  width: 800px;
+  height: 150px;
+} */
+@keyframes appear{
+  from{
+      opacity: 0;
+      scale:0.4;
+  }
+
+  to{
+      opacity: 1;
+      scale: 1;
+  }
+}
+
+.block{
+  animation: appear 5s linear;
+  animation-timeline:view();
+  animation-range: entry 0% cover 40%;
+}
+
+
+.hh{
+  font-size: 20px;
+  color: #000;
+  text-decoration: none;
+  gap: 20px;
+}
+
+.hh a{
+  text-decoration: none;
+  color: black;
+  padding: 10px 20px;
+  border-radius: 5px;
+  transition: background-color 0.3s ease;
+  font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+  
+}
+.hh a:hover {
+  background-color: #ddd;
+}
+.aa{
+  color: #000;
+}
+.aa:hover{
+  color: #fff;
+}
+  .aa:hover{
+      background-color: #ddd;
+  }
+
+.createe{
+  font-size: 20px;
+  color: #000;
+  text-decoration: none;
+  font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+} 
+.apn{
+  font-size: 20px;
+  color: #000;
+  text-decoration: none;
+  font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+}
+.logoo{
+  font-size: 30px;
+  color: #000;
+  text-decoration: none;
+  font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+} 
+
+.btnn{
+  background-color: #000;
+  color:white;
+  padding: 10px 20px;
+  border-radius: 5px;
+  text-decoration: none;
+  font-size: 16px;
+  transition: background-color 0.3s ease;
+
+
+  padding: 10px 20px;
+  border-radius: 5px;
+  text-decoration: none;
+  font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+
+}
+
+.btns{
+  color: white;
+  text-decoration: none;
+  font-size: 16px;
+  transition: background-color 0.3s ease;
+  font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+}
+.btns:hover{
+  background-color: #ddd;
+  color: black;
+  text-decoration: none;
+  font-size: 16px;
+  transition: background-color 0.3s ease;
+  font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+}
+
+.girl{
+  height: 500px;
+  width: 100%;
+  
+  border-radius: 50px;
+}
+
+.main-footer {
+  background-color:rgb(35, 36, 39);
+  color: white;
+  height: 200px;
+  padding: 20px 10px 10px;
+  font-family: 'Segoe UI', sans-serif;
+}
+
+.footer-container {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.footer-col {
+  flex: 1 1 220px;
+  margin: 20px;
+}
+
+.footer-col h4 {
+  font-size: 16px;
+  margin-bottom: 12px;
+  color: #ffffff;
+}
+
+.footer-col ul {
+  list-style: none;
+  padding: 0;
+}
+
+.footer-col ul li {
+  font-size: 14px;
+  margin-bottom: 8px;
+  color: #cbd5e0;
+}
+
+.footer-col p {
+  font-size: 14px;
+  color: #cbd5e0;
+}
+
+.newsletter-form {
+  display: flex;
+  margin-top: 10px;
+}
+
+.newsletter-form input[type="email"] {
+  padding: 8px;
+  border: none;
+  border-radius: 4px 0 0 4px;
+  width: 70%;
+}
+
+.newsletter-form button {
+  padding: 8px 12px;
+  border: none;
+  background-color: #2563eb;
+  color: white;
+  border-radius: 0 4px 4px 0;
+  cursor: pointer;
+}
+
+.social-icons {
+  margin-top: 15px;
+}
+
+.social-icons i {
+  font-size: 16px;
+  margin-right: 10px;
+  color: #ffffff;
+  cursor: pointer;
+}
+
+.footer-bottom {
+  text-align: center;
+ 
+  border-top: 1px solid #1e293b;
+ 
+  font-size: 14px;
+  color:rgb(20, 20, 21);
+}
+
+
+
+</style>
+<body>
+  <header>
+    <div class="logoo">AiQuick</div>
+     <div class="hh">
+    <a class="hh">Home</a>
+    <a class="aa" href=" {% url 'about'%}">About</a>
+    <a href=" {% url 'contact'%}">Contact</a>
+   
+</div>
+    <div class="controls">
+      <button class="cta">
+        <span>  <li ><a href=" {% url 'login'%}">login</a></span>
+        <svg width="15px" height="10px" viewBox="0 0 13 10">
+          <path d="M1,5 L11,5"></path>
+          <polyline points="8 1 12 5 8 9"></polyline>
+        </svg>
+      </button>
+
+
+    </div>
+  </header>
+
+  <section class="hero">
+     <div class="robot-container" id="robot">
+          <img src="static/robot.png" alt="AI Robot">
+      </div>
+  
+
+      <br><br><br>
+      <h1 class="createe">AiQuick is your AI  design <br> AI brings ideas to life. </h1>
+      <p class="apn">Turn your thoughts into visuals with the magic of AI. </p>
+    
+    
+
+  
+   <button class="btnn">  <a class="btns" href="{% url 'generate' %}">Generate</a></button>
+      <br><br>
+    <div class="tags">
+      <span>Dreams</span>
+      <span>Robots</span>
+      <span>Strangers</span>
+      <span>Skulls</span>
+      <span>Space</span>
+    </div>
+    <div class="circle-img" style="top: 10px; left: 100px; width: 180px; height: 180;">
+      <img
+        src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRTqMvRujRgBP-bGPr-pluEmL5qUz8PLcvWkZKY-pJghC0DwjzOK2wrkSov9wqD4jPkHsI&usqp=CAU"
+        alt="Art" />
+    </div>
+    <div class="circle-img" style="top: 200px; left:15px; width: 160px; height: 160px;">
+      <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRIvjlPnrVQyU-f3cotczTkU5eitJUijH4Fng&s"
+        alt="Art" />
+    </div>
+    <div class="circle-img" style="top: 270px; left: 180px; width: 190px; height: 190px;">
+      <img
+        src="https://i.pinimg.com/474x/0b/bf/0c/0bbf0c5578c638d5a1bd697d9aa2a027.jpg"
+        alt="Art" />
+    </div>
+    
+    <div class="circle-img" style="top: 390px; left: 20px; width: 150px; height: 150px;">
+      <img
+        src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRMWsueybChgXk5fxNPebVXe9BcvtqMQ729bN1UmViZBTCLOTxyYMMMme8APHjo2ZS6hP0&usqp=CAU"
+        alt="Art" />
+    </div>
+
+    <div class="circle-img" style="top: 8px; right: 100px; width: 180px; height: 180px;">
+      <img src="https://i.pinimg.com/474x/c0/32/a6/c032a6d54e82efeab721786873742d61.jpg"
+        alt="Art" />
+    </div>
+    <div class="circle-img" style="top: 190px; right: 25px; width: 150px; height: 150px;">
+      <img src="https://i.imgur.com/QCNbOAo.png" alt="Art" />
+    </div>
+    <div class="circle-img" style="top: 270px; right: 180px; width: 190px; height: 190px;">
+      <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT389sWiYLsTdxqCpDbJCUfEPoZVNxgayuD5w&s"
+        alt="Art" />
+    </div>
+    <div class="circle-img" style="top: 400px; right: 30px; width: 165px; height: 165px;">
+      <img
+        src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQuySAqlJ4qQuCtHbReDYwEU5hPc6zKRTzzHTRketsSp45kYNEuFw8rboTF8BvvKJe0-G0&usqp=CAU    "
+        alt="Art" />
+    </div>
+    
+    
+    <div class="bblue">  
+      <video class="blue" src="https://media.istockphoto.com/id/1543780830/video/white-flying-robot-with-a-smiley-face-typing-on-his-smartphone-while-message-balloons-come.mp4?s=mp4-640x640-is&k=20&c=Hhop75we4c4SASk4Zx3SU1rDNyg5ENMjNUF5aDnoRKw=" autoplay muted>  
+      </video>
+    </div> 
+      
+    <br><br><br>
+    <section>
+
+      <div class="container">
+        <h4>Be a  <span style="color: rgb(22, 59, 194);">Creative Superhero with AI </span>  and <br><span>achieve results quickly!</span></h4><br>
+        <div class="button-grid">
+          <div class="button">💬 Chat with AI</div>
+          <div class="button">🖼️ Generate AI Image</div>
+          <div class="button">🎤 Generate AI Voice</div>
+          <div class="button">🎬 Make Video with AI</div>
+          <div class="button">🎨 Create a Logo</div>
+          <div class="button">📝 Write Video Script with AI</div>
+          <div class="button">🔁 Face Swap using AI</div>
+        </div>
+      </div>
+    </section>
+<br><br><br><br><br><br>
+    
+
+
+
+<section>
+  <h2 class="how">How it works?</h2>
+  <p class="subtitle">A quick and easy 3-step process to bring your ideas to life.</p>
+
+  <div class="cards-container">
+    <div class="card">
+      <img
+        src="https://media.istockphoto.com/id/1915688605/photo/ai-chatbot-artificial-intelligence-concept.jpg?s=612x612&w=0&k=20&c=Ke9dYXjCXnKPK-WhZeYSlGon8idM_FXkxWvzted0TV4="
+        alt="Step 1">
+      <h3>Provide Brief Information</h3>
+      <p>Hey! Quick info: “Provide Brief” introduction that needs a short description.</p>
+    </div>
+    <div class="card">
+      <img src="https://images.pexels.com/photos/8566464/pexels-photo-8566464.jpeg?auto=compress&cs=tinysrgb&w=600"
+        alt="Step 2">
+      <h3>Choose Your Concept.</h3>
+      <p>“Choose Your Concept” – pick a creative direction for your project.</p>
+    </div>
+    <div class="card">
+      <img
+        src="https://media.istockphoto.com/id/988513480/photo/aerial-view-of-illuminated-city-buildings-at-night.jpg?s=612x612&w=0&k=20&c=HntkJKIUpD-YKuShkzZd0Jj1Hsbo-jkkUpnoFZO11yI="
+        alt="Step 3">
+      <h3>Quick Image Creation</h3>
+      <p>“Creating visuals on the fly with ease and speed” Quick Image Creation</p>
+      
+    </div>
+    
+  </div>
+
+
+  <br><br><br><br><br><br>
+  
+</section>
+
+<div class="images">
+  <img  class="girl" src="static/image.png" alt="">
+</div>
+
+
+<br><br><br><br><br><br>
+
+{% comment %} <div class="containerr"><br>
+  <div class="content"><br><br><br><br><br><br><br>
+      <h1 class="animated-text">Why Choose Designs AI?</h1>
+      <ul>
+          <li>• Harness the power of generative AI</li>
+          <li>• Convert ideas into brands</li>
+          <li>• Intuitive workflow</li>
+          <li>• Lesser clicks, easy on the pocket</li>
+      </ul>
+  </div> {% endcomment %}
+ {% comment %} <div class="images">
+      <img  src="static/two.png" alt="">
+  </div>
+</div>  {% endcomment %}
+
+
+
+    
+ 
+
+
+    
+        
+    </div> 
+
+
+    
+
+
+
+
+    <div id="robot" class="robot-container">
+      <img src="robot.png" alt="Robot"> <!-- Make sure the path is correct -->
+    </div>
+    <br><br><br><br><br>   <br><br><br><br><br>  
+    <footer class="main-footer">
+      <div class="footer-container">
+        <div class="footer-col">
+          <h4>Info</h4>
+          <ul>
+            <li>Formats</li>
+            <li>Compression</li>
+            <li>Pricing</li>
+            
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Getting Started</h4>
+          <ul>
+            <li>Introduction</li>
+            <li>Themes</li>
+            <li>Documentation</li>
+            
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>AI Insights</h4>
+          <ul>
+            <li>1. AI boosts personalization in apps</li>
+            <li>2. Machine learning aids predictions</li>
+            <li>3. Chatbots offer instant support</li>
+          
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Newsletter</h4>
+          <p>Subscribe to get updates, tips, and AI news.</p>
+          <form class="newsletter-form">
+            <input type="email" placeholder="Your email" />
+            <button type="submit">Subscribe</button>
+          </form>
+          <div class="social-icons">
+            <i class="fab fa-facebook-f"></i>
+            <i class="fab fa-instagram"></i>
+            <i class="fab fa-twitter"></i>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2025 Your Website | All Rights Reserved</p>
+      </div>
+    </footer>
+    
+    <script>
+      // Wait for DOM to fully load
+      window.addEventListener('DOMContentLoaded', function () {
+        setTimeout(function () {
+          document.getElementById('robot').style.right = '20px';
+        }, 2000);
+      });
+    </script>
+
+
+
+
+
+
+
+    

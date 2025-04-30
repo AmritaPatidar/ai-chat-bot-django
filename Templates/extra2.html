@@ -1,0 +1,968 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us | AI Innovation</title>
+    <script src="https://cdn.tailwindcss.com/3.4.16"></script>
+    <script>tailwind.config={theme:{extend:{colors:{primary:'#181717',secondary:'#2563EB'},borderRadius:{'none':'0px','sm':'4px',DEFAULT:'8px','md':'12px','lg':'16px','xl':'20px','2xl':'24px','3xl':'32px','full':'9999px','button':'8px'}}}}</script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Pacifico&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@4.5.0/fonts/remixicon.css" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+    <style>
+        :where([class^="ri-"])::before { content: "\f3c2"; }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #ffffff;
+            color: #1f2937;
+            overflow-x: hidden;
+        }
+        
+        .gradient-text {
+            background: linear-gradient(90deg, #2563EB, #8B5CF6, #06B6D4);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        
+        .gradient-bg {
+            background: linear-gradient(135deg, rgba(37, 99, 235, 0.1), rgba(139, 92, 246, 0.1), rgba(6, 182, 212, 0.1));
+        }
+        
+        .gradient-border {
+            position: relative;
+        }
+        
+        .gradient-border::before {
+            content: "";
+            position: absolute;
+            inset: -3px;
+            border-radius: inherit;
+            padding: 3px;
+            background: linear-gradient(135deg, #2563EB, #8B5CF6, #06B6D4);
+            -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            -webkit-mask-composite: xor;
+            mask-composite: exclude;
+        }
+        
+        .floating {
+            animation: float 6s ease-in-out infinite;
+        }
+        
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+            100% { transform: translateY(0px); }
+        }
+        
+        .scroll-indicator {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 3px;
+            background: linear-gradient(90deg, #2563EB, #8B5CF6, #06B6D4);
+            z-index: 9999;
+            width: 0%;
+        }
+        
+        .team-card:hover .team-details {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .team-card .team-details {
+            opacity: 0;
+            transform: translateY(10px);
+            transition: all 0.3s ease;
+        }
+        
+        .team-card:hover .profile-img {
+            transform: scale(1.05);
+        }
+        
+        .profile-img {
+            transition: transform 0.5s ease;
+        }
+        
+        .profile-border {
+            position: relative;
+        }
+        
+        .profile-border::before {
+            content: "";
+            position: absolute;
+            inset: -3px;
+            border-radius: 50%;
+            padding: 3px;
+            background: linear-gradient(135deg, #2563EB, #8B5CF6, #06B6D4);
+            animation: rotate 4s linear infinite;
+        }
+        
+        @keyframes rotate {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        .custom-cursor {
+            position: fixed;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background-color: rgba(37, 99, 235, 0.5);
+            pointer-events: none;
+            transform: translate(-50%, -50%);
+            z-index: 9999;
+            transition: width 0.3s, height 0.3s, background-color 0.3s;
+        }
+        
+        .custom-cursor.hover {
+            width: 50px;
+            height: 50px;
+            background-color: rgba(37, 99, 235, 0.2);
+        }
+        
+        .parallax-section {
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .parallax-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 120%;
+            z-index: -1;
+            transform: translateY(0);
+            will-change: transform;
+        }
+        
+        .achievement-counter {
+            font-variant-numeric: tabular-nums;
+            font-weight: 700;
+        }
+        
+        .progress-circle {
+            position: relative;
+            width: 120px;
+            height: 120px;
+        }
+        
+        .progress-circle svg {
+            transform: rotate(-90deg);
+        }
+        
+        .progress-circle circle {
+            fill: none;
+            stroke-width: 8;
+            stroke-linecap: round;
+        }
+        
+        .progress-bg {
+            stroke: rgba(37, 99, 235, 0.1);
+        }
+        
+        .progress-value {
+            stroke: url(#gradient);
+            stroke-dasharray: 314;
+            stroke-dashoffset: 314;
+            transition: stroke-dashoffset 1.5s ease;
+        }
+        
+        .video-container {
+            position: relative;
+            overflow: hidden;
+            border-radius: 16px;
+        }
+        
+        .video-container::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(37, 99, 235, 0.2), rgba(139, 92, 246, 0.2));
+            z-index: 1;
+        }
+        
+        .video-play-btn {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 2;
+            width: 80px;
+            height: 80px;
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .video-play-btn:hover {
+            transform: translate(-50%, -50%) scale(1.1);
+            background: #ffffff;
+        }
+        
+        .timeline {
+            position: relative;
+        }
+        
+        .timeline::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            left: 50%;
+            width: 2px;
+            background: linear-gradient(to bottom, #2563EB, #8B5CF6, #06B6D4);
+            transform: translateX(-50%);
+        }
+        
+        .timeline-item {
+            position: relative;
+            margin-bottom: 60px;
+        }
+        
+        .timeline-dot {
+            position: absolute;
+            left: 50%;
+            top: 0;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: #ffffff;
+            border: 3px solid #2563EB;
+            transform: translateX(-50%);
+            z-index: 1;
+        }
+        
+        .timeline-content {
+            width: 45%;
+            padding: 20px;
+            background: #ffffff;
+            border-radius: 8px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+        }
+        
+        .timeline-item:nth-child(odd) .timeline-content {
+            margin-left: auto;
+        }
+        
+        .image-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            grid-auto-rows: 250px;
+            grid-gap: 20px;
+        }
+        
+        .image-grid-item {
+            position: relative;
+            overflow: hidden;
+            border-radius: 8px;
+        }
+        
+        .image-grid-item:nth-child(3n+1) {
+            grid-row: span 2;
+        }
+        
+        .image-grid-item:nth-child(4n+1) {
+            grid-column: span 2;
+        }
+        
+        .image-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to top, rgba(0, 0, 0, 0.7), transparent);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            display: flex;
+            align-items: flex-end;
+            padding: 20px;
+            color: white;
+        }
+        
+        .image-grid-item:hover .image-overlay {
+            opacity: 1;
+        }
+        
+        .image-grid-item:hover img {
+            transform: scale(1.05);
+        }
+        
+        .image-grid-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+        
+        input, button {
+            outline: none;
+        }
+        
+        input[type="number"]::-webkit-inner-spin-button,
+        input[type="number"]::-webkit-outer-spin-button {
+            -webkit-appearance: none;
+            margin: 0;
+        }
+    </style>
+</head>
+<body class="bg-white text-gray-800">
+    <div class="scroll-indicator"></div>
+    <div class="custom-cursor hidden md:block"></div>
+    <header class="fixed top-0 left-0 w-full bg-white bg-opacity-80 backdrop-blur-md z-50 transition-all duration-300">
+        <div class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <a href="#" class="text-3xl font-['Pacifico'] text-primary">logo</a>
+            <nav class="hidden md:flex items-center space-x-8">
+                <a href="#" class="text-gray-600 hover:text-primary transition-colors">Home</a>
+                <a href="#" class="text-primary font-medium">About</a>
+                <a href="#" class="text-gray-600 hover:text-primary transition-colors">Services</a>
+                <a href="#" class="text-gray-600 hover:text-primary transition-colors">Projects</a>
+                <a href="#" class="text-gray-600 hover:text-primary transition-colors">Blog</a>
+                <a href="#" class="text-gray-600 hover:text-primary transition-colors">Contact</a>
+            </nav>
+            <div class="md:hidden w-10 h-10 flex items-center justify-center">
+                <i class="ri-menu-line ri-xl"></i>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <section class="relative min-h-screen flex items-center pt-20 overflow-hidden" id="hero">
+            <div class="absolute inset-0 z-0">
+                <video class="w-full h-full object-cover" autoplay loop muted playsinline>
+                    <source src="https://readdy.ai/api/search-image?query=abstract%2520digital%2520technology%2520background%2520with%2520flowing%2520particles%2520and%2520geometric%2520shapes%2520in%2520blue%2520and%2520purple%2520colors%2520creating%2520a%2520futuristic%2520AI%2520visualization%2520with%2520smooth%2520motion%2520and%2520depth&width=1920&height=1080&seq=1&orientation=landscape" type="video/mp4">
+                </video>
+                <div class="absolute inset-0 bg-gradient-to-r from-white via-white/90 to-white/50"></div>
+            </div>
+            
+            <div class="container mx-auto px-6 relative z-10">
+                <div class="max-w-3xl">
+                    <h1 class="text-5xl md:text-7xl font-bold mb-6 opacity-0" id="hero-title">
+                        Pioneering the <span class="gradient-text">Future</span> of AI
+                    </h1>
+                    <p class="text-xl md:text-2xl mb-8 text-gray-700 opacity-0" id="hero-subtitle">
+                        We're on a mission to make artificial intelligence accessible, ethical, and beneficial for everyone. Discover the team behind the innovation.
+                    </p>
+                    <div class="flex flex-wrap gap-4 opacity-0" id="hero-buttons">
+                        <a href="#mission" class="px-8 py-3 bg-secondary text-white font-medium !rounded-button shadow-lg hover:shadow-xl hover:bg-blue-600 transition-all whitespace-nowrap">Our Mission</a>
+                        <a href="#team" class="px-8 py-3 bg-white text-secondary border-2 border-secondary font-medium !rounded-button hover:bg-blue-50 transition-all whitespace-nowrap">Meet Our Team</a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="absolute bottom-10 left-1/2 transform -translate-x-1/2 z-10 animate-bounce">
+                <div class="w-10 h-10 flex items-center justify-center text-secondary">
+                    <i class="ri-arrow-down-line ri-xl"></i>
+                </div>
+            </div>
+            
+            <div class="absolute -right-20 top-1/4 w-64 h-64 bg-blue-200 rounded-full mix-blend-multiply filter blur-3xl opacity-30 animate-blob"></div>
+            <div class="absolute right-20 bottom-1/3 w-80 h-80 bg-purple-200 rounded-full mix-blend-multiply filter blur-3xl opacity-30 animate-blob animation-delay-2000"></div>
+            <div class="absolute -left-20 bottom-1/4 w-72 h-72 bg-teal-200 rounded-full mix-blend-multiply filter blur-3xl opacity-30 animate-blob animation-delay-4000"></div>
+        </section>
+
+        <section id="mission" class="py-24 relative overflow-hidden">
+            <div class="container mx-auto px-6">
+                <div class="flex flex-col md:flex-row items-center gap-16">
+                    <div class="w-full md:w-1/2 order-2 md:order-1">
+                        <h2 class="text-4xl font-bold mb-6 opacity-0 mission-anim">Our <span class="gradient-text">Mission</span></h2>
+                        <p class="text-lg text-gray-700 mb-6 opacity-0 mission-anim">At the core of our company is a profound belief in the transformative power of artificial intelligence. We envision a world where AI enhances human potential rather than replacing it, where technology serves as a bridge to greater understanding and connection.</p>
+                        <p class="text-lg text-gray-700 mb-6 opacity-0 mission-anim">Founded in 2020 by a team of researchers and entrepreneurs, we've grown from a small startup to a leading force in ethical AI development. Our journey has been guided by three fundamental principles:</p>
+                        
+                        <div class="space-y-6 mt-8">
+                            <div class="flex items-start gap-4 opacity-0 mission-anim">
+                                <div class="w-12 h-12 flex items-center justify-center rounded-full bg-blue-100 text-secondary flex-shrink-0">
+                                    <i class="ri-lightbulb-line ri-lg"></i>
+                                </div>
+                                <div>
+                                    <h3 class="text-xl font-semibold mb-2">Innovation with Purpose</h3>
+                                    <p class="text-gray-700">We develop AI solutions that address real-world challenges and create meaningful impact across industries and communities.</p>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-start gap-4 opacity-0 mission-anim">
+                                <div class="w-12 h-12 flex items-center justify-center rounded-full bg-purple-100 text-purple-600 flex-shrink-0">
+                                    <i class="ri-shield-check-line ri-lg"></i>
+                                </div>
+                                <div>
+                                    <h3 class="text-xl font-semibold mb-2">Ethics by Design</h3>
+                                    <p class="text-gray-700">We integrate ethical considerations into every stage of development, ensuring our technology promotes fairness, transparency, and human dignity.</p>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-start gap-4 opacity-0 mission-anim">
+                                <div class="w-12 h-12 flex items-center justify-center rounded-full bg-teal-100 text-teal-600 flex-shrink-0">
+                                    <i class="ri-global-line ri-lg"></i>
+                                </div>
+                                <div>
+                                    <h3 class="text-xl font-semibold mb-2">Accessibility for All</h3>
+                                    <p class="text-gray-700">We believe in democratizing AI technology, making it accessible and beneficial across socioeconomic boundaries.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="w-full md:w-1/2 order-1 md:order-2">
+                        <div class="relative">
+                            <div class="absolute -inset-0.5 bg-gradient-to-r from-blue-600 to-purple-600 rounded-lg blur opacity-30 group-hover:opacity-100 transition duration-1000 group-hover:duration-200 animate-tilt"></div>
+                            <div class="video-container">
+                                <img src="https://readdy.ai/api/search-image?query=futuristic%2520office%2520space%2520with%2520diverse%2520team%2520of%2520professionals%2520collaborating%2520on%2520AI%2520technology%2520with%2520holographic%2520displays%2520showing%2520data%2520visualizations%2520in%2520blue%2520and%2520purple%2520tones%2520modern%2520glass%2520architecture%2520with%2520natural%2520light%2520streaming%2520in&width=800&height=600&seq=2&orientation=landscape" alt="Our mission in action" class="w-full h-full object-cover rounded-lg">
+                                <div class="video-play-btn">
+                                    <div class="w-12 h-12 flex items-center justify-center text-secondary">
+                                        <i class="ri-play-fill ri-2x"></i>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="values" class="py-24 bg-gray-50">
+            <div class="container mx-auto px-6">
+                <div class="text-center max-w-3xl mx-auto mb-16">
+                    <h2 class="text-4xl font-bold mb-6 opacity-0 values-anim">Our <span class="gradient-text">Values</span></h2>
+                    <p class="text-lg text-gray-700 opacity-0 values-anim">These core principles guide everything we do, from product development to customer relationships and community engagement.</p>
+                </div>
+                
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <div class="bg-white p-8 rounded-lg shadow-sm hover:shadow-md transition-shadow duration-300 opacity-0 values-card">
+                        <div class="w-16 h-16 flex items-center justify-center rounded-full bg-blue-100 text-secondary mb-6">
+                            <i class="ri-heart-line ri-xl"></i>
+                        </div>
+                        <h3 class="text-2xl font-semibold mb-4">Human-Centered</h3>
+                        <p class="text-gray-700">We design AI systems that augment human capabilities and improve quality of life, always keeping people at the center of our innovation process.</p>
+                    </div>
+                    
+                    <div class="bg-white p-8 rounded-lg shadow-sm hover:shadow-md transition-shadow duration-300 opacity-0 values-card">
+                        <div class="w-16 h-16 flex items-center justify-center rounded-full bg-purple-100 text-purple-600 mb-6">
+                            <i class="ri-lock-line ri-xl"></i>
+                        </div>
+                        <h3 class="text-2xl font-semibold mb-4">Trust & Security</h3>
+                        <p class="text-gray-700">We prioritize data privacy, transparency, and security in all our solutions, earning the trust of our clients through responsible practices.</p>
+                    </div>
+                    
+                    <div class="bg-white p-8 rounded-lg shadow-sm hover:shadow-md transition-shadow duration-300 opacity-0 values-card">
+                        <div class="w-16 h-16 flex items-center justify-center rounded-full bg-teal-100 text-teal-600 mb-6">
+                            <i class="ri-team-line ri-xl"></i>
+                        </div>
+                        <h3 class="text-2xl font-semibold mb-4">Collaborative Innovation</h3>
+                        <p class="text-gray-700">We believe the best solutions emerge from diverse perspectives, fostering collaboration across disciplines and communities.</p>
+                    </div>
+                    
+                    <div class="bg-white p-8 rounded-lg shadow-sm hover:shadow-md transition-shadow duration-300 opacity-0 values-card">
+                        <div class="w-16 h-16 flex items-center justify-center rounded-full bg-amber-100 text-amber-600 mb-6">
+                            <i class="ri-earth-line ri-xl"></i>
+                        </div>
+                        <h3 class="text-2xl font-semibold mb-4">Environmental Responsibility</h3>
+                        <p class="text-gray-700">We develop energy-efficient AI systems and use our technology to address environmental challenges, contributing to a sustainable future.</p>
+                    </div>
+                    
+                    <div class="bg-white p-8 rounded-lg shadow-sm hover:shadow-md transition-shadow duration-300 opacity-0 values-card">
+                        <div class="w-16 h-16 flex items-center justify-center rounded-full bg-red-100 text-red-600 mb-6">
+                            <i class="ri-focus-3-line ri-xl"></i>
+                        </div>
+                        <h3 class="text-2xl font-semibold mb-4">Continuous Learning</h3>
+                        <p class="text-gray-700">We embrace a culture of perpetual growth, constantly evolving our understanding and approaches to stay at the forefront of AI innovation.</p>
+                    </div>
+                    
+                    <div class="bg-white p-8 rounded-lg shadow-sm hover:shadow-md transition-shadow duration-300 opacity-0 values-card">
+                        <div class="w-16 h-16 flex items-center justify-center rounded-full bg-green-100 text-green-600 mb-6">
+                            <i class="ri-scales-3-line ri-xl"></i>
+                        </div>
+                        <h3 class="text-2xl font-semibold mb-4">Ethical Integrity</h3>
+                        <p class="text-gray-700">We adhere to the highest ethical standards in our research, development, and business practices, considering the societal implications of our work.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="achievements" class="py-24 relative overflow-hidden">
+            <div class="container mx-auto px-6">
+                <div class="text-center max-w-3xl mx-auto mb-16">
+                    <h2 class="text-4xl font-bold mb-6 opacity-0 achieve-anim">Our <span class="gradient-text">Achievements</span></h2>
+                    <p class="text-lg text-gray-700 opacity-0 achieve-anim">Since our founding, we've reached significant milestones that reflect our commitment to excellence and innovation in AI.</p>
+                </div>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 mb-16">
+                    <div class="bg-white p-8 rounded-lg shadow-sm text-center opacity-0 achieve-card">
+                        <div class="text-4xl font-bold text-secondary mb-2 achievement-counter" data-target="50">0</div>
+                        <p class="text-lg text-gray-700">Research Papers Published</p>
+                    </div>
+                    
+                    <div class="bg-white p-8 rounded-lg shadow-sm text-center opacity-0 achieve-card">
+                        <div class="text-4xl font-bold text-purple-600 mb-2 achievement-counter" data-target="200">0</div>
+                        <p class="text-lg text-gray-700">Enterprise Clients</p>
+                    </div>
+                    
+                    <div class="bg-white p-8 rounded-lg shadow-sm text-center opacity-0 achieve-card">
+                        <div class="text-4xl font-bold text-teal-600 mb-2 achievement-counter" data-target="12">0</div>
+                        <p class="text-lg text-gray-700">Industry Awards</p>
+                    </div>
+                    
+                    <div class="bg-white p-8 rounded-lg shadow-sm text-center opacity-0 achieve-card">
+                        <div class="text-4xl font-bold text-amber-600 mb-2 achievement-counter" data-target="5">0</div>
+                        <div class="flex items-center justify-center">
+                            <span class="text-4xl font-bold">M+</span>
+                        </div>
+                        <p class="text-lg text-gray-700">Users Impacted</p>
+                    </div>
+                </div>
+                
+                <div class="timeline max-w-4xl mx-auto opacity-0" id="timeline">
+                    <div class="timeline-item">
+                        <div class="timeline-dot"></div>
+                        <div class="timeline-content">
+                            <h3 class="text-xl font-semibold mb-2">2020: Company Founded</h3>
+                            <p class="text-gray-700">Launched with a team of 5 researchers from leading universities with the mission to develop ethical AI solutions.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="timeline-item">
+                        <div class="timeline-dot"></div>
+                        <div class="timeline-content ml-auto">
+                            <h3 class="text-xl font-semibold mb-2">2021: First Major Product Launch</h3>
+                            <p class="text-gray-700">Released our flagship AI platform, enabling businesses to implement machine learning solutions without extensive technical expertise.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="timeline-item">
+                        <div class="timeline-dot"></div>
+                        <div class="timeline-content">
+                            <h3 class="text-xl font-semibold mb-2">2022: Series A Funding</h3>
+                            <p class="text-gray-700">Secured $25M in funding to expand our research capabilities and grow our team across three continents.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="timeline-item">
+                        <div class="timeline-dot"></div>
+                        <div class="timeline-content ml-auto">
+                            <h3 class="text-xl font-semibold mb-2">2023: Global Expansion</h3>
+                            <p class="text-gray-700">Opened offices in London, Singapore, and São Paulo, bringing our AI solutions to new markets and industries.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="timeline-item">
+                        <div class="timeline-dot"></div>
+                        <div class="timeline-content">
+                            <h3 class="text-xl font-semibold mb-2">2024: Industry Recognition</h3>
+                            <p class="text-gray-700">Received the prestigious Global AI Innovation Award and published groundbreaking research on explainable AI.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="timeline-item">
+                        <div class="timeline-dot"></div>
+                        <div class="timeline-content ml-auto">
+                            <h3 class="text-xl font-semibold mb-2">2025: Looking Forward</h3>
+                            <p class="text-gray-700">Launching our AI for Good initiative, committing $10M to develop solutions for healthcare, education, and climate change.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="team" class="py-24 bg-gray-50">
+            <div class="container mx-auto px-6">
+                <div class="text-center max-w-3xl mx-auto mb-16">
+                    <h2 class="text-4xl font-bold mb-6 opacity-0 team-anim">Meet Our <span class="gradient-text">Team</span></h2>
+                    <p class="text-lg text-gray-700 opacity-0 team-anim">Our diverse team brings together expertise from AI research, software engineering, design, and business to create innovative solutions that matter.</p>
+                </div>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8">
+                    <div class="team-card bg-white rounded-lg overflow-hidden shadow-sm hover:shadow-md transition-all duration-300 opacity-0 team-member">
+                        <div class="p-6 text-center">
+                            <div class="profile-border mx-auto mb-6">
+                                <div class="w-32 h-32 rounded-full overflow-hidden mx-auto">
+                                    <img src="https://readdy.ai/api/search-image?query=professional%2520headshot%2520of%2520a%2520female%2520CEO%2520with%2520short%2520dark%2520hair%2520and%2520glasses%2520wearing%2520a%2520blue%2520blazer%2520against%2520a%2520neutral%2520background%2520natural%2520lighting%2520professional%2520appearance%2520confident%2520expression&width=300&height=300&seq=3&orientation=squarish" alt="Elena Rodriguez" class="w-full h-full object-cover profile-img">
+                                </div>
+                            </div>
+                            <h3 class="text-xl font-semibold mb-1">Elena Rodriguez, Ph.D.</h3>
+                            <p class="text-secondary mb-4">CEO & Co-Founder</p>
+                            <p class="text-gray-700 mb-6">Former AI researcher at MIT with 15+ years of experience in machine learning and cognitive computing.</p>
+                            <div class="flex justify-center space-x-4">
+                                <a href="#" class="w-10 h-10 flex items-center justify-center rounded-full bg-gray-100 text-gray-600 hover:bg-blue-100 hover:text-secondary transition-colors">
+                                    <i class="ri-linkedin-fill"></i>
+                                </a>
+                                <a href="#" class="w-10 h-10 flex items-center justify-center rounded-full bg-gray-100 text-gray-600 hover:bg-blue-100 hover:text-secondary transition-colors">
+                                    <i class="ri-twitter-x-fill"></i>
+                                </a>
+                                <a href="#" class="w-10 h-10 flex items-center justify-center rounded-full bg-gray-100 text-gray-600 hover:bg-blue-100 hover:text-secondary transition-colors">
+                                    <i class="ri-mail-line"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="team-card bg-white rounded-lg overflow-hidden shadow-sm hover:shadow-md transition-all duration-300 opacity-0 team-member">
+                        <div class="p-6 text-center">
+                            <div class="profile-border mx-auto mb-6">
+                                <div class="w-32 h-32 rounded-full overflow-hidden mx-auto">
+                                    <img src="https://readdy.ai/api/search-image?query=professional%2520headshot%2520of%2520an%2520asian%2520male%2520CTO%2520in%2520his%252040s%2520wearing%2520a%2520casual%2520button-up%2520shirt%2520against%2520a%2520neutral%2520background%2520natural%2520lighting%2520professional%2520appearance%2520confident%2520expression&width=300&height=300&seq=4&orientation=squarish" alt="David Chen" class="w-full h-full object-cover profile-img">
+                                </div>
+                            </div>
+                            <h3 class="text-xl font-semibold mb-1">David Chen</h3>
+                            <p class="text-secondary mb-4">CTO & Co-Founder</p>
+                            <p class="text-gray-700 mb-6">Previously led engineering teams at Google AI, specializing in natural language processing and computer vision.</p>
+                            <div class="flex justify-center space-x-4">
+                                <a href="#" class="w-10 h-10 flex items-center justify-center rounded-full bg-gray-100 text-gray-600 hover:bg-blue-100 hover:text-secondary transition-colors">
+                                    <i class="ri-linkedin-fill"></i>
+                                </a>
+                                <a href="#" class="w-10 h-10 flex items-center justify-center rounded-full bg-gray-100 text-gray-600 hover:bg-blue-100 hover:text-secondary transition-colors">
+                                    <i class="ri-github-fill"></i>
+                                </a>
+                                <a href="#" class="w-10 h-10 flex items-center justify-center rounded-full bg-gray-100 text-gray-600 hover:bg-blue-100 hover:text-secondary transition-colors">
+                                    <i class="ri-mail-line"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="team-card bg-white rounded-lg overflow-hidden shadow-sm hover:shadow-md transition-all duration-300 opacity-0 team-member">
+                        <div class="p-6 text-center">
+                            <div class="profile-border mx-auto mb-6">
+                                <div class="w-32 h-32 rounded-full overflow-hidden mx-auto">
+                                    <img src="https://readdy.ai/api/search-image?query=professional%2520headshot%2520of%2520a%2520black%2520female%2520research%2520director%2520with%2520natural%2520hair%2520wearing%2520a%2520purple%2520blouse%2520against%2520a%2520neutral%2520background%2520natural%2520lighting%2520professional%2520appearance%2520confident%2520expression&width=300&height=300&seq=5&orientation=squarish" alt="Amara Okafor" class="w-full h-full object-cover profile-img">
+                                </div>
+                            </div>
+                            <h3 class="text-xl font-semibold mb-1">Amara Okafor, Ph.D.</h3>
+                            <p class="text-purple-600 mb-4">Research Director</p>
+                            <p class="text-gray-700 mb-6">Leading our research initiatives in ethical AI development and responsible machine learning practices.</p>
+                            <div class="flex justify-center space-x-4">
+                                <a href="#" class="w-10 h-10 flex items-center justify-center rounded-full bg-gray-100 text-gray-600 hover:bg-blue-100 hover:text-secondary transition-colors">
+                                    <i class="ri-linkedin-fill"></i>
+                                </a>
+                                <a href="#" class="w-10 h-10 flex items-center justify-center rounded-full bg-gray-100 text-gray-600 hover:bg-blue-100 hover:text-secondary transition-colors">
+                                    <i class="ri-twitter-x-fill"></i>
+                                </a>
+                                <a href="#" class="w-10 h-10 flex items-center justify-center rounded-full bg-gray-100 text-gray-600 hover:bg-blue-100 hover:text-secondary transition-colors">
+                                    <i class="ri-mail-line"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="team-card bg-white rounded-lg overflow-hidden shadow-sm hover:shadow-md transition-all duration-300 opacity-0 team-member">
+                        <div class="p-6 text-center">
+                            <div class="profile-border mx-auto mb-6">
+                                <div class="w-32 h-32 rounded-full overflow-hidden mx-auto">
+                                    <img src="https://readdy.ai/api/search-image?query=professional%2520headshot%2520of%2520a%2520middle%2520eastern%2520male%2520product%2520director%2520with%2520short%2520beard%2520wearing%2520a%2520teal%2520sweater%2520against%2520a%2520neutral%2520background%2520natural%2520lighting%2520professional%2520appearance%2520confident%2520expression&width=300&height=300&seq=6&orientation=squarish" alt="Rami Hassan" class="w-full h-full object-cover profile-img">
+                                </div>
+                            </div>
+                            <h3 class="text-xl font-semibold mb-1">Rami Hassan</h3>
+                            <p class="text-teal-600 mb-4">Product Director</p>
+                            <p class="text-gray-700 mb-6">Transforming complex AI capabilities into intuitive, user-friendly products that solve real-world problems.</p>
+                            <div class="flex justify-center space-x-4">
+                                <a href="#" class="w-10 h-10 flex items-center justify-center rounded-full bg-gray-100 text-gray-600 hover:bg-blue-100 hover:text-secondary transition-colors">
+                                    <i class="ri-linkedin-fill"></i>
+                                </a>
+                                <a href="#" class="w-10 h-10 flex items-center justify-center rounded-full bg-gray-100 text-gray-600 hover:bg-blue-100 hover:text-secondary transition-colors">
+                                    <i class="ri-dribbble-line"></i>
+                                </a>
+                                <a href="#" class="w-10 h-10 flex items-center justify-center rounded-full bg-gray-100 text-gray-600 hover:bg-blue-100 hover:text-secondary transition-colors">
+                                    <i class="ri-mail-line"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="team-card bg-white rounded-lg overflow-hidden shadow-sm hover:shadow-md transition-all duration-300 opacity-0 team-member">
+                        <div class="p-6 text-center">
+                            <div class="profile-border mx-auto mb-6">
+                                <div class="w-32 h-32 rounded-full overflow-hidden mx-auto">
+                                    <img src="https://readdy.ai/api/search-image?query=professional%2520headshot%2520of%2520a%2520latina%2520female%2520design%2520lead%2520with%2520long%2520dark%2520hair%2520wearing%2520creative%2520glasses%2520and%2520colorful%2520top%2520against%2520a%2520neutral%2520background%2520natural%2520lighting%2520professional%2520appearance%2520confident%2520expression&width=300&height=300&seq=7&orientation=squarish" alt="Sofia Mendez" class="w-full h-full object-cover profile-img">
+                                </div>
+                            </div>
+                            <h3 class="text-xl font-semibold mb-1">Sofia Mendez</h3>
+                            <p class="text-amber-600 mb-4">Design Lead</p>
+                            <p class="text-gray-700 mb-6">Creating intuitive, accessible interfaces that make complex AI technology approachable for all users.</p>
+                            <div class="flex justify-center space-x-4">
+                                <a href="#" class="w-10 h-10 flex items-center justify-center rounded-full bg-gray-100 text-gray-600 hover:bg-blue-100 hover:text-secondary transition-colors">
+                                    <i class="ri-linkedin-fill"></i>
+                                </a>
+                                <a href="#" class="w-10 h-10 flex items-center justify-center rounded-full bg-gray-100 text-gray-600 hover:bg-blue-100 hover:text-secondary transition-colors">
+                                    <i class="ri-behance-fill"></i>
+                                </a>
+                                <a href="#" class="w-10 h-10 flex items-center justify-center rounded-full bg-gray-100 text-gray-600 hover:bg-blue-100 hover:text-secondary transition-colors">
+                                    <i class="ri-mail-line"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="team-card bg-white rounded-lg overflow-hidden shadow-sm hover:shadow-md transition-all duration-300 opacity-0 team-member">
+                        <div class="p-6 text-center">
+                            <div class="profile-border mx-auto mb-6">
+                                <div class="w-32 h-32 rounded-full overflow-hidden mx-auto">
+                                    <img src="https://readdy.ai/api/search-image?query=professional%2520headshot%2520of%2520a%2520scandinavian%2520male%2520AI%2520ethics%2520officer%2520with%2520blonde%2520hair%2520wearing%2520a%2520navy%2520sweater%2520against%2520a%2520neutral%2520background%2520natural%2520lighting%2520professional%2520appearance%2520confident%2520expression&width=300&height=300&seq=8&orientation=squarish" alt="Anders Johansson" class="w-full h-full object-cover profile-img">
+                                </div>
+                            </div>
+                            <h3 class="text-xl font-semibold mb-1">Anders Johansson</h3>
+                            <p class="text-green-600 mb-4">AI Ethics Officer</p>
+                            <p class="text-gray-700 mb-6">Ensuring our AI systems are developed and deployed responsibly, with a focus on fairness and transparency.</p>
+                            <div class="flex justify-center space-x-4">
+                                <a href="#" class="w-10 h-10 flex items-center justify-center rounded-full bg-gray-100 text-gray-600 hover:bg-blue-100 hover:text-secondary transition-colors">
+                                    <i class="ri-linkedin-fill"></i>
+                                </a>
+                                <a href="#" class="w-10 h-10 flex items-center justify-center rounded-full bg-gray-100 text-gray-600 hover:bg-blue-100 hover:text-secondary transition-colors">
+                                    <i class="ri-twitter-x-fill"></i>
+                                </a>
+                                <a href="#" class="w-10 h-10 flex items-center justify-center rounded-full bg-gray-100 text-gray-600 hover:bg-blue-100 hover:text-secondary transition-colors">
+                                    <i class="ri-mail-line"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="team-card bg-white rounded-lg overflow-hidden shadow-sm hover:shadow-md transition-all duration-300 opacity-0 team-member">
+                        <div class="p-6 text-center">
+                            <div class="profile-border mx-auto mb-6">
+                                <div class="w-32 h-32 rounded-full overflow-hidden mx-auto">
+                                    <img src="https://readdy.ai/api/search-image?query=professional%2520headshot%2520of%2520an%2520indian%2520female%2520data%2520scientist%2520with%2520long%2520dark%2520hair%2520wearing%2520a%2520red%2520blouse%2520against%2520a%2520neutral%2520background%2520natural%2520lighting%2520professional%2520appearance%2520confident%2520expression&width=300&height=300&seq=9&orientation=squarish" alt="Priya Sharma" class="w-full h-full object-cover profile-img">
+                                </div>
+                            </div>
+                            <h3 class="text-xl font-semibold mb-1">Priya Sharma, Ph.D.</h3>
+                            <p class="text-red-600 mb-4">Lead Data Scientist</p>
+                            <p class="text-gray-700 mb-6">Pioneering our advanced machine learning algorithms and data analysis methodologies.</p>
+                            <div class="flex justify-center space-x-4">
+                                <a href="#" class="w-10 h-10 flex items-center justify-center rounded-full bg-gray-100 text-gray-600 hover:bg-blue-100 hover:text-secondary transition-colors">
+                                    <i class="ri-linkedin-fill"></i>
+                                </a>
+                                <a href="#" class="w-10 h-10 flex items-center justify-center rounded-full bg-gray-100 text-gray-600 hover:bg-blue-100 hover:text-secondary transition-colors">
+                                    <i class="ri-github-fill"></i>
+                                </a>
+                                <a href="#" class="w-10 h-10 flex items-center justify-center rounded-full bg-gray-100 text-gray-600 hover:bg-blue-100 hover:text-secondary transition-colors">
+                                    <i class="ri-mail-line"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="team-card bg-white rounded-lg overflow-hidden shadow-sm hover:shadow-md transition-all duration-300 opacity-0 team-member">
+                        <div class="p-6 text-center">
+                            <div class="profile-border mx-auto mb-6">
+                                <div class="w-32 h-32 rounded-full overflow-hidden mx-auto">
+                                    <img src="https://readdy.ai/api/search-image?query=professional%2520headshot%2520of%2520a%2520japanese%2520male%2520business%2520development%2520director%2520wearing%2520a%2520light%2520gray%2520suit%2520against%2520a%2520neutral%2520background%2520natural%2520lighting%2520professional%2520appearance%2520confident%2520expression&width=300&height=300&seq=10&orientation=squarish" alt="Kenji Tanaka" class="w-full h-full object-cover profile-img">
+                                </div>
+                            </div>
+                            <h3 class="text-xl font-semibold mb-1">Kenji Tanaka</h3>
+                            <p class="text-blue-600 mb-4">Business Development</p>
+                            <p class="text-gray-700 mb-6">Building strategic partnerships and expanding our global presence across industries and regions.</p>
+                            <div class="flex justify-center space-x-4">
+                                <a href="#" class="w-10 h-10 flex items-center justify-center rounded-full bg-gray-100 text-gray-600 hover:bg-blue-100 hover:text-secondary transition-colors">
+                                    <i class="ri-linkedin-fill"></i>
+                                </a>
+                                <a href="#" class="w-10 h-10 flex items-center justify-center rounded-full bg-gray-100 text-gray-600 hover:bg-blue-100 hover:text-secondary transition-colors">
+                                    <i class="ri-twitter-x-fill"></i>
+                                </a>
+                                <a href="#" class="w-10 h-10 flex items-center justify-center rounded-full bg-gray-100 text-gray-600 hover:bg-blue-100 hover:text-secondary transition-colors">
+                                    <i class="ri-mail-line"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="mt-16 text-center">
+                    <a href="#" class="inline-block px-8 py-3 bg-secondary text-white font-medium !rounded-button shadow-lg hover:shadow-xl hover:bg-blue-600 transition-all whitespace-nowrap opacity-0 team-anim">Join Our Team</a>
+                </div>
+            </div>
+        </section>
+
+        <section id="gallery" class="py-24">
+            <div class="container mx-auto px-6">
+                <div class="text-center max-w-3xl mx-auto mb-16">
+                    <h2 class="text-4xl font-bold mb-6 opacity-0 gallery-anim">Our <span class="gradient-text">Work</span></h2>
+                    <p class="text-lg text-gray-700 opacity-0 gallery-anim">Explore some of our innovative projects and the impact they're making across industries.</p>
+                </div>
+                
+                <div class="image-grid opacity-0" id="image-grid">
+                    <div class="image-grid-item">
+                        <img src="https://readdy.ai/api/search-image?query=futuristic%2520healthcare%2520facility%2520with%2520AI%2520medical%2520scanning%2520technology%2520showing%2520doctors%2520using%2520holographic%2520displays%2520to%2520analyze%2520patient%2520data%2520in%2520a%2520clean%2520modern%2520environment%2520with%2520blue%2520and%2520white%2520color%2520scheme&width=600&height=800&seq=11&orientation=portrait" alt="AI in Healthcare" class="w-full h-full object-cover">
+                        <div class="image-overlay">
+                            <div>
+                                <h3 class="text-xl font-semibold mb-2">AI in Healthcare</h3>
+                                <p>Diagnostic assistance tools that improve accuracy and patient outcomes.</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="image-grid-item">
+                        <img src="https://readdy.ai/api/search-image?query=modern%2520smart%2520city%2520infrastructure%2520with%2520AI-powered%2520traffic%2520management%2520system%2520showing%2520connected%2520vehicles%2520and%2520intelligent%2520traffic%2520lights%2520with%2520data%2520visualization%2520overlays%2520in%2520a%2520clean%2520urban%2520environment&width=800&height=500&seq=12&orientation=landscape" alt="Smart Cities" class="w-full h-full object-cover">
+                        <div class="image-overlay">
+                            <div>
+                                <h3 class="text-xl font-semibold mb-2">Smart Cities</h3>
+                                <p>Urban infrastructure optimization for sustainability and efficiency.</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="image-grid-item">
+                        <img src="https://readdy.ai/api/search-image?query=futuristic%2520educational%2520environment%2520with%2520students%2520using%2520AI-powered%2520personalized%2520learning%2520platforms%2520on%2520transparent%2520displays%2520in%2520a%2520bright%2520modern%2520classroom%2520with%2520colorful%2520interactive%2520elements&width=500&height=800&seq=13&orientation=portrait" alt="Education Technology" class="w-full h-full object-cover">
+                        <div class="image-overlay">
+                            <div>
+                                <h3 class="text-xl font-semibold mb-2">Education Technology</h3>
+                                <p>Personalized learning platforms that adapt to individual student needs.</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="image-grid-item">
+                        <img src="https://readdy.ai/api/search-image?query=advanced%2520manufacturing%2520facility%2520with%2520AI-powered%2520robotics%2520and%2520quality%2520control%2520systems%2520showing%2520automated%2520production%2520lines%2520with%2520data%2520visualization%2520overlays%2520in%2520a%2520clean%2520high-tech%2520environment&width=800&height=500&seq=14&orientation=landscape" alt="Manufacturing" class="w-full h-full object-cover">
+                        <div class="image-overlay">
+                            <div>
+                                <h3 class="text-xl font-semibold mb-2">Manufacturing</h3>
+                                <p>Predictive maintenance and quality control systems for Industry 4.0.</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="image-grid-item">
+                        <img src="https://readdy.ai/api/search-image?query=sustainable%2520agriculture%2520with%2520AI-powered%2520drones%2520monitoring%2520crop%2520health%2520and%2520automated%2520irrigation%2520systems%2520in%2520a%2520lush%2520green%2520field%2520with%2520data%2520visualization%2520overlays%2520showing%2520environmental%2520metrics&width=800&height=500&seq=15&orientation=landscape" alt="Agriculture" class="w-full h-full object-cover">
+                        <div class="image-overlay">
+                            <div>
+                                <h3 class="text-xl font-semibold mb-2">Agriculture</h3>
+                                <p>Precision farming solutions that increase yield while reducing resource usage.</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="image-grid-item">
+                        <img src="https://readdy.ai/api/search-image?query=financial%2520technology%2520environment%2520with%2520AI-powered%2520fraud%2520detection%2520and%2520investment%2520analysis%2520systems%2520showing%2520data%2520visualization%2520on%2520multiple%2520displays%2520in%2520a%2520modern%2520office%2520setting%2520with%2520blue%2520accent%2520lighting&width=500&height=800&seq=16&orientation=portrait" alt="Financial Services" class="w-full h-full object-cover">
+                        <div class="image-overlay">
+                            <div>
+                                <h3 class="text-xl font-semibold mb-2">Financial Services</h3>
+                                <p>Risk assessment and fraud detection tools that protect consumers and businesses.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="cta" class="py-24 bg-gradient-to-r from-blue-600 to-purple-600 text-white">
+            <div class="container mx-auto px-6">
+                <div class="max-w-4xl mx-auto text-center">
+                    <h2 class="text-4xl font-bold mb-6">Ready to Shape the Future with AI?</h2>
+                    <p class="text-xl mb-10 text-blue-100">Join us in our mission to create AI solutions that empower people and transform industries.</p>
+                    <div class="flex flex-wrap justify-center gap-4">
+                        <a href="#" class="px-8 py-3 bg-white text-secondary font-medium !rounded-button shadow-lg hover:shadow-xl hover:bg-gray-100 transition-all whitespace-nowrap">Contact Us</a>
+                        <a href="#" class="px-8 py-3 bg-transparent border-2 border-white text-white font-medium !rounded-button hover:bg-white/10 transition-all whitespace-nowrap">Explore Solutions</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="bg-gray-900 text-white pt-20 pb-10">
+        <div class="container mx-auto px-6">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 mb-16">
+                <div>
+                    <a href="#" class="text-3xl font-['Pacifico'] text-white mb-6 inline-block">logo</a>
+                    <p class="text-gray-400 mb-6">Pioneering the future of AI with ethical, accessible, and innovative solutions that empower people and organizations.</p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="w-10 h-10 flex items-center justify-center rounded-full bg-gray-800 text-gray-400 hover:bg-secondary hover:text-white transition-colors">
+                            <i class="ri-linkedin-fill"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 flex items-center justify-center rounded-full bg-gray-800 text-gray-400 hover:bg-secondary hover:text-white transition-colors">
+                            <i class="ri-twitter-x-fill"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 flex items-center justify-center rounded-full bg-gray-800 text-gray-400 hover:bg-secondary hover:text-white transition-colors">
+                            <i class="ri-github-fill"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 flex items-center justify-center rounded-full bg-gray-800 text-gray-400 hover:bg-secondary hover:text-white transition-colors">
+                            <i class="ri-youtube-fill"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <div>
+                    <h3 class="text-lg font-semibold mb-6">Company</h3>
+                    <ul class="space-y-4">
+                        <li><a href="#" class="text-gray-400 hover:text-white transition-colors">About Us</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition-colors">Careers</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition-colors">Partners</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition-colors">Press & Media</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition-colors">Contact</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h3 class="text-lg font-semibold mb-6">Solutions</h3>
+                    <ul class="space-y-4">
+                        <li><a href="#" class="text-gray-400 hover:text-white transition-colors">Healthcare AI</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition-colors">Financial Services</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition-colors">Education</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition-colors">Manufacturing</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition-colors">Smart Cities</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h3 class="text-lg font-semibold mb-6">Stay Updated</h3>
+                    <p class="text-gray-400 mb-4">Subscribe to our newsletter for the latest updates on AI innovation.</p>
+                    <form class="mb-4">
+                        <div class="flex">
+                            <input type="email" placeholder="Your email address" class="px-4 py-2 bg-gray-800 text-white border-none !rounded-button !rounded-r-none w-full focus:outline-none focus:ring-2 focus:ring-secondary">
+                            <button type="submit" class="px-4 py-2 bg-secondary text-white !rounded-button !rounded-l-none hover:bg-blue-600 transition-colors whitespace-nowrap">Subscribe</button>
+                        </div>
+                    </form>
+                    <p class="text-gray-500 text-sm">By subscribing, you agree to our Privacy Policy.</p>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-800 pt-8 mt-8 flex flex-col md:flex-row justify-between items-center">
+                <p class="text-gray-500 text-sm mb-4 md:mb-0">&copy; 2025 AI Innovation. All rights reserved.</p>
+                <div class="flex space-x-6">
+                    <a href="#" class="text-gray-500 hover:text-white text-sm transition-colors">Privacy Policy</a>
+                    <a href="#" class="text-gray-500 hover:text-white text-sm transition-colors">Terms of Service</a>
+                    <a href="#" class="text-gray-500 hover:text-white text-sm transition-colors">Cookie Policy</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Initialize GSAP and ScrollTrigger
+            gsap.registerPlugin(ScrollTrigger);
+            
+            // Hero animations
+            gsap.to("#hero-title", {
+                opacity: 1,
+                y: 0,
+                duration: 1,
+                ease: "power3.out"
+            });
+            
+            gsap.to("#hero-subtitle", {
+                opacity: 1,
+                y: 0,
+                duration: 1,
+                delay: 0.3,
+                ease: "power3.out"
+            });
+            
+            gsap.to("#hero-buttons", {
+                opacity: 1,
+                y: 0,
+                duration: 1,
+                delay: 0.6,
+                ease: "power3.out"
+            });
+            

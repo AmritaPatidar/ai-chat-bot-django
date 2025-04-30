@@ -1,0 +1,1722 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us - AI Innovation</title>
+    <script src="https://cdn.tailwindcss.com/3.4.16"></script>
+    <script>tailwind.config={theme:{extend:{colors:{primary:'#181717',secondary:'#2563EB'},borderRadius:{'none':'0px','sm':'4px',DEFAULT:'8px','md':'12px','lg':'16px','xl':'20px','2xl':'24px','3xl':'32px','full':'9999px','button':'8px'}}}}</script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Pacifico&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@4.5.0/fonts/remixicon.css" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+    <style>
+        :where([class^="ri-"])::before { content: "\f3c2"; }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+            background-color: #ffffff;
+        }
+        body {
+          font-family: 'Outfit', sans-serif;
+          /* background: linear-gradient(135deg, #f3e7e9 0%, #e3eeff 100%); */
+          background-image: url(https://www.shutterstock.com/image-vector/abstract-grey-background-dynamic-circle-600nw-2516461845.jpg);
+          background-size: cover;
+          color: #222;
+          overflow-x: hidden;
+        }
+        .gradient-text {
+            background: linear-gradient(90deg, #2563EB, #8B5CF6, #06B6D4);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            display: inline-block;
+        }
+        
+        .gradient-border {
+            position: relative;
+        }
+        
+        .gradient-border::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 3px;
+            background: linear-gradient(90deg, #2563EB, #8B5CF6);
+            transition: width 0.3s ease;
+        }
+        
+        .gradient-border:hover::after {
+            width: 100%;
+        }
+        
+        .custom-cursor {
+            position: fixed;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: rgba(37, 99, 235, 0.3);
+            pointer-events: none;
+            transform: translate(-50%, -50%);
+            z-index: 9999;
+            transition: transform 0.1s ease;
+        }
+        
+        .team-card:hover .team-details {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .team-details {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.3s ease;
+        }
+        
+        .team-border {
+            position: relative;
+        }
+        
+        .team-border::before {
+            content: '';
+            position: absolute;
+            top: -5px;
+            left: -5px;
+            right: -5px;
+            bottom: -5px;
+            border-radius: 50%;
+            background: linear-gradient(45deg, #2563EB, #8B5CF6, #06B6D4);
+            z-index: -1;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        
+        .team-card:hover .team-border::before {
+            opacity: 1;
+            animation: rotate 4s linear infinite;
+        }
+        
+        @keyframes rotate {
+            0% {
+                transform: rotate(0deg);
+            }
+            100% {
+                transform: rotate(360deg);
+            }
+        }
+        
+        .achievement-counter {
+            display: inline-block;
+            font-weight: 700;
+            color: #2563EB;
+        }
+        
+        .video-container {
+            position: relative;
+            overflow: hidden;
+            border-radius: 8px;
+        }
+        
+        .video-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background 0.3s ease;
+        }
+        
+        .video-container:hover .video-overlay {
+            background: rgba(0, 0, 0, 0.4);
+        }
+        
+        .play-button {
+            width: 80px;
+            height: 80px;
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+        
+        .video-container:hover .play-button {
+            transform: scale(1.1);
+        }
+        
+        .timeline-item {
+            position: relative;
+            padding-left: 30px;
+            margin-bottom: 30px;
+        }
+        
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 5px;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: #2563EB;
+            z-index: 1;
+        }
+        
+        .timeline-item::after {
+            content: '';
+            position: absolute;
+            left: 5px;
+            top: 5px;
+            width: 2px;
+            height: calc(100% + 25px);
+            background: #e5e7eb;
+        }
+        
+        .timeline-item:last-child::after {
+            display: none;
+        }
+        
+        input:focus, textarea:focus {
+            outline: none;
+            border-color: #2563EB;
+        }
+        
+        .floating-label {
+            position: absolute;
+            left: 16px;
+            top: 16px;
+            color: #9ca3af;
+            pointer-events: none;
+            transition: all 0.2s ease;
+        }
+        
+        input:focus + .floating-label,
+        input:not(:placeholder-shown) + .floating-label,
+        textarea:focus + .floating-label,
+        textarea:not(:placeholder-shown) + .floating-label {
+            transform: translateY(-24px) scale(0.8);
+            color: #2563EB;
+        }
+        
+        .progress-bar {
+            height: 4px;
+            background: #e5e7eb;
+            width: 100%;
+            position: fixed;
+            top: 0;
+            left: 0;
+            z-index: 9999;
+        }
+        
+        .progress-bar-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #2563EB, #8B5CF6, #06B6D4);
+            width: 0%;
+        }
+        
+        .scroll-down {
+            position: absolute;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            animation: bounce 2s infinite;
+        }
+        
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% {
+                transform: translateY(0) translateX(-50%);
+            }
+            40% {
+                transform: translateY(-20px) translateX(-50%);
+            }
+            60% {
+                transform: translateY(-10px) translateX(-50%);
+            }
+        }
+        
+        .bg-pattern {
+            background-image: radial-gradient(#2563EB 1px, transparent 1px);
+            background-size: 20px 20px;
+            opacity: 0.1;
+        }
+
+
+
+
+
+        * {
+          box-sizing: border-box;
+          margin: 0;
+          padding: 0;
+        }
+      
+        body {
+          font-family: 'Outfit', sans-serif;
+          /* background: linear-gradient(135deg, #f3e7e9 0%, #e3eeff 100%); */
+          background-image: url(https://www.shutterstock.com/image-vector/abstract-grey-background-dynamic-circle-600nw-2516461845.jpg);
+          background-size: cover;
+          color: #222;
+          overflow-x: hidden;
+        }
+      
+        .homee{
+            color: #0a0b0b;
+            text-decoration: none;
+            font-family:'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+            
+        }
+        header {
+          display: flex;
+          justify-content: space-between;
+          align-items: center;
+          padding: 20px 50px;
+        }
+      
+        .logo {
+          font-weight: 700;
+          font-size: 1.5rem;
+        }
+      
+        nav ul {
+          list-style: none;
+          display: flex;
+          gap: 30px;
+        }
+      
+        nav ul li {
+          font-size: 1rem;
+          cursor: pointer;
+        }
+      
+        .controls {
+          display: flex;
+          align-items: center;
+          gap: 15px;
+        }
+      
+        .hero {
+          text-align: center;
+          padding: 80px 20px;
+          position: relative;
+        }
+      
+        .hero h1 {
+          font-size: 55px;
+          background: linear-gradient(90deg, #3f3d56, #3b3b98);
+          -webkit-background-clip: text;
+          -webkit-text-fill-color: transparent;
+          margin-bottom: 20px;
+        }
+      
+        .hero p {
+          color: #666;
+          margin-bottom: 30px;
+        }
+      
+        .generate-box {
+          display: flex;
+          justify-content: center;
+          align-items: center;
+          gap: 10px;
+          background: #fff;
+          padding: 10px 20px;
+          border-radius: 30px;
+          width: fit-content;
+          margin: 0 auto 20px;
+          box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+        }
+      
+        .generate-box input {
+          border: none;
+          outline: none;
+          padding: 10px;
+          font-size: 1rem;
+          width: 300px;
+        }
+      
+        .generate-box button {
+          background: #000;
+          color: #fff;
+          border: none;
+          padding: 10px 20px;
+          border-radius: 20px;
+          cursor: pointer;
+        }
+      
+        .tags {
+          display: flex;
+          justify-content: center;
+          gap: 15px;
+          margin-bottom: 60px;
+          flex-wrap: wrap;
+        }
+      
+        .tags span {
+          background: #eee;
+          padding: 8px 16px;
+          border-radius: 20px;
+          font-size: 0.9rem;
+        }
+      
+        .circle-img {
+          position: absolute;
+          border-radius: 50%;
+          overflow: hidden;
+          border: 5px solid white;
+        }
+      
+        .circle-img img {
+          width: 100%;
+          height: 100%;
+          object-fit: cover;
+        }
+      
+        .partners {
+          display: flex;
+          justify-content: center;
+          gap: 40px;
+      
+          flex-wrap: wrap;
+          opacity: 0.7;
+        }
+      
+        .partners img {
+          height: 40px;
+        }
+      
+        /* From Uiverse.io by alexmaracinaru */ 
+      .cta {
+        position: relative;
+        margin: auto;
+        padding: 12px 18px;
+        transition: all 0.2s ease;
+        border: none;
+        background: none;
+        cursor: pointer;
+      }
+      
+      .cta:before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        display: block;
+        border-radius: 50px;
+        background: #8ba8b1;
+        width: 45px;
+        height: 45px;
+        transition: all 0.3s ease;
+      }
+      
+      .cta span {
+        position: relative;
+        font-family: "Ubuntu", sans-serif;
+        font-size: 18px;
+        font-weight: 700;
+        letter-spacing: 0.05em;
+        color: #080909;
+      }
+      
+      .cta svg {
+        position: relative;
+        top: 0;
+        margin-left: 10px;
+        fill: none;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+        stroke: #234567;
+        stroke-width: 2;
+        transform: translateX(-5px);
+        transition: all 0.3s ease;
+      }
+      
+      .cta:hover:before {
+        width: 100%;
+        background: #b1dae7;
+      }
+      
+      .cta:hover svg {
+        transform: translateX(0);
+      }
+      
+      .cta:active {
+        transform: scale(0.95);
+      }
+      
+      
+      .blue{
+        height: 300px;
+        width: 60%;
+        
+      }
+      .blue:hover{
+      margin-top: 60px;
+        height: 500px;
+        width: 100%;
+        border-radius: 500px;
+      }
+      
+      
+      
+      .ai2{
+        display: flex;
+      }
+      
+      .our{
+        color: rgb(187, 56, 78);
+      }
+      
+      .ourt{
+        font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+      
+      }
+      
+      /* .second{
+        background-image: url(https://www.shutterstock.com/image-vector/abstract-grey-background-dynamic-circle-600nw-2516461845.jpg);
+        background-size: cover;
+      } */
+      
+      
+      
+      
+      
+        h4 {
+          font-size: 2.5rem;
+          margin-bottom: 10px;
+        }
+      
+        .how{
+            font-size: 46px;
+        }
+        p.subtitle {
+          color: #888;
+          margin-bottom: 40px;
+        }
+      
+        .cards-container {
+          display: flex;
+          justify-content: center;
+          gap: 30px;
+          flex-wrap: wrap;
+        }
+      
+        .card {
+          background: linear-gradient(to bottom right, #fbe4ff, #f3e5f5);
+          border-radius: 20px;
+          padding: 20px 20px;
+          width: 280px;
+          box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+          transition: transform 0.3s ease, box-shadow 0.3s ease;
+          animation: fadeInUp 1s ease forwards;
+          opacity: 0;
+        }
+      
+        .card:nth-child(1) { animation-delay: 0.2s; }
+        .card:nth-child(2) { animation-delay: 0.4s; }
+        .card:nth-child(3) { animation-delay: 0.6s; }
+      
+        .card:hover {
+          transform: translateY(-10px);
+          box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+        }
+      
+        .card img {
+          width: 100%;
+          max-height: 250px;
+          object-fit: contain;
+          margin-bottom: 20px;
+        }
+      
+        .card h3 {
+          font-size: 1.2rem;
+          margin-bottom: 10px;
+          color: #111;
+        }
+      
+        .card p {
+          color: #555;
+          font-size: 0.95rem;
+        }
+      
+        @keyframes fadeInUp {
+          0% {
+            transform: translateY(30px);
+            opacity: 0;
+          }
+          100% {
+            transform: translateY(0);
+            opacity: 1;
+          }
+        }
+      
+       
+          
+          .container {
+            padding: 20px;
+            
+          }
+          
+          h1 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: #1f1f1f;
+            margin-bottom: 40px;
+          }
+          
+          h1 span {
+            display: block;
+            margin-top: 10px;
+          }
+          
+          .button-grid {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 20px;
+          }
+          
+          .button {
+            background: white;
+            border: 2px solid;
+            border-image: linear-gradient(to right, #6a11cb, #2575fc) 1;
+            padding: 14px 24px;
+            border-radius: 12px;
+            font-size: 16px;
+            cursor: pointer;
+            min-width: 240px;
+            transition: all 0.3s ease;
+          }
+          
+          .button:hover {
+            background: linear-gradient(to right, #6a11cb, #2575fc);
+            color: white;
+          }
+          
+      
+      
+        .containerr {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            padding: 120px;
+        }
+        
+        .content {
+            flex: 1;
+            max-width: 500px;
+        }
+        
+        h1 {
+            font-size: 2.5em;
+            color: #333;
+        }
+        
+        ul {
+            list-style-type: none;
+            padding: 0;
+        }
+        
+        ul li {
+            font-size: 1.2em;
+            margin: 10px 0;
+        }
+        
+      
+        .containerr {
+            display: flex; /* Flexbox enable karne ke liye */
+            align-items: center; /* Image aur text vertically center honge */
+            justify-content: space-between; /* Dono ko alag-alag rakhne ke liye */
+        }
+        .images{
+          height: 20px;
+          
+        
+        }
+        .animated-text {
+            font-size: 2em;
+            color: #ff5733;
+            
+            animation: aiEffect 2s infinite alternate;
+        }
+        
+        @keyframes aiEffect {
+            0% { transform: scale(1); color: #ff5733; }
+            100% { transform: scale(1.2); color: #33ff57; }
+        }
+        video {
+            width: 400px; /* Apni zaroorat ke mutabiq set karein */
+            height: 500px;
+            animation: floatEffect 3s infinite alternate; /* Animation enable karne ke liye */
+        }
+        
+        @keyframes floatEffect {
+            0% { transform: translateY(0px); }
+            100% { transform: translateY(10px); } /* Video halki si floating effect lega */
+        }
+      
+        /* ### */
+      
+        
+      
+         
+            .footer {
+                background: linear-gradient(to right, white, blue);
+                color: black;
+                text-align: center;
+                padding: 20px;
+                position: fixed;
+                bottom: 0;
+                width: 100%;
+                transition: all 0.3s ease-in-out;
+                
+            }
+            .footer:hover {
+                background: linear-gradient(to right, black, blue);
+                color: white;
+                transform: scale(1.05);
+            }
+      
+      
+            
+      .robot-container {
+        position: fixed;
+        right: -200px; /* Initially off-screen */
+        bottom: 80px;
+        width: 220px;
+        height: 300px;
+        transition: right 2s ease-in-out;
+      }
+  
+      .robot-container img {
+        width: 350px;
+        height: auto;
+        height: 200px;
+      }
+
+
+      
+            /* 33333333333 */
+      .one{
+        height: 350px;
+         width: 100%;
+      }
+      
+      
+    
+      
+      .logo {
+        font-size: 24px;
+        font-weight: bold;
+      }
+      
+      .social-links {
+        list-style: none;
+        padding: 0;
+      }
+      
+      .social-links li {
+        display: inline;
+        margin: 0 10px;
+      }
+      
+      .social-links a {
+        color: white;
+        font-size: 20px;
+        transition: transform 0.3s ease;
+      }
+      
+      .social-links a:hover {
+        transform: scale(1.2);
+      }
+      
+      #scrollTop {
+        background-color: white;
+        color: blue;
+        border: none;
+        padding: 10px 15px;
+        cursor: pointer;
+        margin-top: 10px;
+        border-radius: 5px;
+        font-weight: bold;
+      }
+      
+      #scrollTop:hover {
+        background-color: lightgray;
+      }
+      
+      
+      /* 
+      .testimonial-section {
+        padding: 4rem 2rem;
+        text-align: center;
+        background: linear-gradient(135deg, #f5f7fa, #e4ecf3);
+        border-radius: 1.5rem;
+        box-shadow: 0 8px 30px rgba(0, 0, 0, 0.1);
+        max-width: 800px;
+        margin: 4rem auto;
+        height: 300px;
+      }
+      
+      .testimonial-section .quote {
+        font-size: 1.8rem;
+        font-weight: 600;
+        color: #333;
+        margin-bottom: 1rem;
+      }
+      
+      .testimonial-section .subtext {
+        font-size: 1rem;
+        color: #777;
+        margin-bottom: 2rem;
+      }
+      
+      .testimonial-section .awards {
+        display: flex;
+        justify-content: center;
+        gap: 2rem;
+        margin-bottom: 2rem;
+        flex-wrap: wrap;
+      }
+      
+      .testimonial-section .award {
+        background: #fff;
+        padding: 1rem 1.5rem;
+        border-radius: 1rem;
+        box-shadow: 0 4px 16px rgba(0, 0, 0, 0.05);
+        transition: transform 0.3s ease;
+      }
+      
+      .testimonial-section .award:hover {
+        transform: translateY(-5px);
+      }
+      
+      .testimonial-section .laurel {
+        font-size: 1.5rem;
+      }
+      
+      .testimonial-section .label {
+        font-weight: 500;
+        color: #444;
+      }
+      
+      .testimonial-section .rank {
+        font-size: 1.2rem;
+        color: #1a73e8;
+        font-weight: bold;
+      }
+      
+      .testimonial-section .cta-btn {
+        background-color: #1a73e8;
+        color: #fff;
+        padding: 0.8rem 2rem;
+        border: none;
+        border-radius: 999px;
+        font-size: 1rem;
+        cursor: pointer;
+        transition: background-color 0.3s ease, transform 0.2s ease;
+      }
+      
+      .testimonial-section .cta-btn:hover {
+        background-color: #155ab6;
+        transform: scale(1.05);
+      }
+       */
+      
+      
+      
+       
+      
+      .scroll{
+        width: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-wrap: wrap;
+        
+      }
+      
+      .block{
+        border-radius: 180px;
+        height: 200px;
+        width: 100%;
+        margin: 50px;
+        /* box-shadow: 0 0 5px black inset;  */
+      }
+      
+      
+      /* .block:nth-child(1){
+        background-color: rgba(205, 201, 198, 0.937);
+      
+      }
+      .block:nth-child(2){
+      background-color: rgba(205, 201, 198, 0.937);    width: 300px;
+      }
+      .block:nth-child(3){
+      background-color: rgba(205, 201, 198, 0.937);}
+      
+      .block:nth-child(4){
+      background-color: rgba(205, 201, 198, 0.937);
+        width: 800px;
+        height: 150px;
+      } */
+      @keyframes appear{
+        from{
+            opacity: 0;
+            scale:0.4;
+        }
+      
+        to{
+            opacity: 1;
+            scale: 1;
+        }
+      }
+      
+      .block{
+        animation: appear 5s linear;
+        animation-timeline:view();
+        animation-range: entry 0% cover 40%;
+      }
+      
+      
+      .hh{
+        font-size: 20px;
+        color: #000;
+        text-decoration: none;
+        gap: 20px;
+      }
+      
+      .hh a{
+        text-decoration: none;
+        color: black;
+        padding: 10px 20px;
+        border-radius: 5px;
+        transition: background-color 0.3s ease;
+        font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+        
+      }
+      .hh a:hover {
+        background-color: #ddd;
+      }
+      .aa{
+        color: #000;
+      }
+      .aa:hover{
+        color: #fff;
+      }
+        .aa:hover{
+            background-color: #ddd;
+        }
+      
+      .create{
+        font-size: 10px;
+        color: #000;
+        text-decoration: none;
+        font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+      } 
+      .logoo{
+        font-size: 30px;
+        color: #000;
+        text-decoration: none;
+        font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+      } 
+      
+      .btnn{
+        background-color: #000;
+        color:white;
+        height: 50px;
+        width: 200px;
+       border-radius: 15px;
+        text-decoration: none;
+        font-size: 30px;
+        transition: background-color 0.3s ease;
+      padding: 10px 20px;
+        border-radius: 5px;
+        text-decoration: none;
+        font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+      
+      }
+      
+      .btns{
+        color: white;
+        text-decoration: none;
+        font-size: 16px;
+        transition: background-color 0.3s ease;
+        font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+      }
+      .btns:hover{
+        background-color: #ddd;
+        color: black;
+        text-decoration: none;
+        font-size: 16px;
+        font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+      }
+      
+      .turn{
+        font-size: 20px;
+        color: #000;
+        text-decoration: none;
+        font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+      }
+      .main-footer {
+        background-color:rgb(35, 36, 39);
+        color: white;
+        height: 200px;
+        padding: 20px 10px 10px;
+        font-family: 'Segoe UI', sans-serif;
+      }
+      
+      .footer-container {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        max-width: 1200px;
+        margin: 0 auto;
+      }
+      
+      .footer-col {
+        flex: 1 1 220px;
+        margin: 20px;
+      }
+      
+      .footer-col h4 {
+        font-size: 16px;
+        margin-bottom: 12px;
+        color: #ffffff;
+      }
+      
+      .footer-col ul {
+        list-style: none;
+        padding: 0;
+      }
+      
+      .footer-col ul li {
+        font-size: 14px;
+        margin-bottom: 8px;
+        color: #cbd5e0;
+      }
+      
+      .footer-col p {
+        font-size: 14px;
+        color: #cbd5e0;
+      }
+      
+      .newsletter-form {
+        display: flex;
+        margin-top: 10px;
+      }
+      
+      .newsletter-form input[type="email"] {
+        padding: 8px;
+        border: none;
+        border-radius: 4px 0 0 4px;
+        width: 70%;
+      }
+      
+      .newsletter-form button {
+        padding: 8px 12px;
+        border: none;
+        background-color: #2563eb;
+        color: white;
+        border-radius: 0 4px 4px 0;
+        cursor: pointer;
+      }
+      
+      .social-icons {
+        margin-top: 15px;
+      }
+      
+      .social-icons i {
+        font-size: 16px;
+        margin-right: 10px;
+        color: #ffffff;
+        cursor: pointer;
+      }
+      
+      .footer-bottom {
+        text-align: center;
+       
+        border-top: 1px solid #1e293b;
+       
+        font-size: 14px;
+        color:rgb(20, 20, 21);
+      }
+      
+      
+        
+
+
+    </style>
+</head>
+
+<header>
+  
+  <div class="logoo">AiQuick</div>
+   <div class="hh">
+  <a class="hh">Home</a>
+  <a class="aa" href=" {% url 'about'%}">About</a>
+  <a href=" {% url 'contact'%}">Contact</a>
+ 
+</div>
+  <div class="controls">
+    <button class="cta">
+      <span>  <li ><a href=" {% url 'login'%}">login</a></span>
+      <svg width="15px" height="10px" viewBox="0 0 13 10">
+        <path d="M1,5 L11,5"></path>
+        <polyline points="8 1 12 5 8 9"></polyline>
+      </svg>
+    </button>
+
+
+  </div>
+</header>
+
+
+<body class="bg-white text-gray-800">
+    <div class="progress-bar">
+        <div class="progress-bar-fill"></div>
+    </div>
+    <div class="custom-cursor"></div>
+
+    
+
+        <div style="background-image: url('https://readdy.ai/api/search-image?query=Futuristic%20AI%20technology%20visualization%20with%20floating%20geometric%20shapes%20and%20glowing%20particles.%20Abstract%20digital%20landscape%20with%20blue%20and%20purple%20gradient%20colors.%20Clean%20white%20background%20on%20the%20left%20side%20for%20text%20placement.%20Modern%2C%20minimalist%20design%20with%20a%20sense%20of%20innovation%20and%20advanced%20technology.&width=1920&height=1080&seq=1&orientation=landscape'); background-size: cover; background-position: center right; position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: -1;"></div>
+        <div class="container mx-auto px-6 h-80 w-full">
+            <div class="w-full md:w-1/2 text-reveal">
+                <h1 class="text-3xl md:text-4xl font-bold mb-6"> <span class="gradient-text">AIQuick:</span> Instantly Smart Conversations at Your Fingertips. </h1>
+                <p class="text-lg md:text-xl mb-8 opacity-90">We're a team of visionaries, engineers, and researchers dedicated to creating AI solutions that transform industries and improve lives.</p>
+                <div class="flex flex-col sm:flex-row gap-4">
+                    <button class="bg-primary text-white px-8 py-3 !rounded-button font-medium hover:bg-opacity-90 transition-all whitespace-nowrap">Our Mission</button>
+                    <button class="border border-primary text-primary px-8 py-3 !rounded-button font-medium hover:bg-primary hover:bg-opacity-5 transition-all whitespace-nowrap">Meet the Team</button>
+                </div>
+            </div>
+        </div>
+        <div class="scroll-down text-white">
+            <div class="w-8 h-8 flex items-center justify-center">
+                <i class="ri-arrow-down-line ri-lg"></i>
+            </div>
+        </div>
+    </section>
+<section class="py-20 bg-gray-50 relative bg-cover bg-center bg-no-repeat" id="achievements"
+    style="background-image: url('https://i.pinimg.com/736x/79/e2/25/79e22512ce67e6a653b41ebb40c259a5.jpg');">
+    
+    <div class="absolute inset-0 bg-white bg-opacity-80 z-0"></div> <!-- Overlay -->
+
+    <div class="container mx-auto px-6 relative z-10">
+        <div class="text-center mb-16 achievements-header">
+            <h2 class="text-3xl md:text-4xl font-bold mb-4">Our Achievements</h2>
+            <p class="text-lg text-gray-700 max-w-3xl mx-auto">
+                Since our founding, we've reached significant milestones and received recognition for our innovative work in artificial intelligence.
+            </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 mb-16">
+            <div class="bg-white p-8 rounded-lg shadow-sm text-center achievement-card">
+                <div class="w-16 h-16 flex items-center justify-center bg-blue-50 rounded-full mx-auto mb-6">
+                    <i class="ri-user-heart-line ri-xl text-secondary"></i>
+                </div>
+                <h3 class="text-4xl font-bold mb-2"><span class="achievement-counter" data-target="500">0</span>+</h3>
+                <p class="text-gray-700">Satisfied Clients</p>
+            </div>
+
+            <div class="bg-white p-8 rounded-lg shadow-sm text-center achievement-card">
+                <div class="w-16 h-16 flex items-center justify-center bg-blue-50 rounded-full mx-auto mb-6">
+                    <i class="ri-award-line ri-xl text-secondary"></i>
+                </div>
+                <h3 class="text-4xl font-bold mb-2"><span class="achievement-counter" data-target="25">0</span></h3>
+                <p class="text-gray-700">Industry Awards</p>
+            </div>
+
+            <div class="bg-white p-8 rounded-lg shadow-sm text-center achievement-card">
+                <div class="w-16 h-16 flex items-center justify-center bg-blue-50 rounded-full mx-auto mb-6">
+                    <i class="ri-rocket-line ri-xl text-secondary"></i>
+                </div>
+                <h3 class="text-4xl font-bold mb-2"><span class="achievement-counter" data-target="120">0</span>+</h3>
+                <p class="text-gray-700">Successful Projects</p>
+            </div>
+
+            <div class="bg-white p-8 rounded-lg shadow-sm text-center achievement-card">
+                <div class="w-16 h-16 flex items-center justify-center bg-blue-50 rounded-full mx-auto mb-6">
+                    <i class="ri-global-line ri-xl text-secondary"></i>
+                </div>
+                <h3 class="text-4xl font-bold mb-2"><span class="achievement-counter" data-target="30">0</span>+</h3>
+                <p class="text-gray-700">Countries Served</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+            
+            <section class="hero">
+              <div class="robot-container" id="robot">
+                   <img src="static/robot.png" alt="AI Robot">
+               </div>
+
+
+
+
+    <section class="py-20 bg-white" id="mission">
+      <div class="container mx-auto px-6">
+          <div class="flex flex-col md:flex-row items-center gap-12">
+              <div class="w-full md:w-1/2 mission-text">
+                  <h2 class="text-3xl md:text-4xl font-bold mb-6">Making the latest technology <br> Easy Accessible</h2>
+                  <p class="text-lg mb-6 text-gray-700">At AIQuick, we believe that the power of artificial intelligence shouldn't be limited to tech giants. That’s why we’re committed to making the latest AI technology easy, accessible. </p>
+                  {% comment %} <p class="text-lg mb-8 text-gray-700">Our team of experts combines deep technical knowledge with industry expertise to deliver AI solutions that are not just innovative, but practical and ethical.</p> {% endcomment %}
+                  <div class="flex flex-col sm:flex-row gap-8">
+                      <div class="flex items-start">
+                          <div class="w-12 h-12 flex items-center justify-center text-secondary bg-blue-50 rounded-full mr-4">
+                              <i class="ri-lightbulb-line ri-lg"></i>
+                          </div>
+                          <div>
+                              <h3 class="text-xl font-semibold mb-2">Innovation</h3>
+                              <p class="text-gray-700">Pushing boundaries to create cutting-edge AI solutions.</p>
+                          </div>
+                      </div>
+                      <div class="flex items-start">
+                          <div class="w-12 h-12 flex items-center justify-center text-secondary bg-blue-50 rounded-full mr-4">
+                              <i class="ri-shield-check-line ri-lg"></i>
+                          </div>
+                          <div>
+                              <h3 class="text-xl font-semibold mb-2">Ethics</h3>
+                              <p class="text-gray-700">Committed to responsible AI development and deployment.</p>
+                          </div>
+                      </div>
+                  </div>
+              </div>
+
+              <div class="w-full md:w-1/2 mission-image">
+                  <div class="relative">
+                      <div class="absolute -top-6 -left-6 w-24 h-24 bg-blue-100 rounded-lg z-0 mission-shape-1"></div>
+                      <div class="absolute -bottom-6 -right-6 w-32 h-32 bg-purple-100 rounded-lg z-0 mission-shape-2"></div>
+                      <div class="video-container relative z-10">
+                          <img src="https://i.pinimg.com/474x/f8/d2/f2/f8d2f2a04b9d567a67bd17e0fe59664b.jpg" alt="Our mission" class="w-full h-auto rounded object-cover">
+                         
+                              <div class="play-button">
+                                  <div class="w-12 h-12 flex items-center justify-center text-secondary">
+                                      <i class="ri-play-fill ri-2x"></i>
+                                  </div>
+                              </div>
+                          </div>
+                      </div>
+                  </div>
+              </div>
+          </div>
+      </div>
+  </section>
+
+
+    
+                
+             
+    <section class="py-20 bg-gray-50 overflow-hidden" id="gallery">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16 gallery-header">
+                <h2 class="text-3xl md:text-4xl font-bold mb-4">Why choose AI Tools</h2>
+                <p class="text-lg text-gray-700 max-w-3xl mx-auto">AI tools are transforming the way we work, communicate, and solve problems. By choosing AI, you unlock smarter automation, faster decision-making, and personalized user experiences — all in real time. </p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 gallery-grid">
+                <div class="gallery-item col-span-1 md:col-span-2 overflow-hidden rounded-lg shadow-sm">
+                    <img src="https://i.pinimg.com/736x/20/49/1c/20491cd8d94f86ae0207d5f845f99150.jpg" alt="Collaborative Workspace" class="w-full h-full object-cover transition-transform duration-500 hover:scale-105">
+                </div>
+                
+                <div class="gallery-item overflow-hidden rounded-lg shadow-sm">
+                    <img src="https://i.pinimg.com/474x/db/85/81/db858109c7c602f5fea1ab81a3b8741e.jpg" alt="AI Infrastructure" class="w-full h-full object-cover transition-transform duration-500 hover:scale-105">
+                </div>
+                
+                <div class="gallery-item overflow-hidden rounded-lg shadow-sm">
+                    <img src="https://readdy.ai/api/search-image?query=Team%20brainstorming%20session%20in%20a%20modern%20meeting%20room.%20Diverse%20group%20of%20professionals%20gathered%20around%20a%20table%20with%20digital%20whiteboard%20displaying%20AI%20concepts.%20Bright%20room%20with%20glass%20walls%20and%20blue%20accent%20lighting.%20Creative%2C%20collaborative%20atmosphere%20with%20sticky%20notes%20and%20diagrams%20visible.&width=400&height=500&seq=11&orientation=portrait" alt="Team Brainstorming" class="w-full h-full object-cover transition-transform duration-500 hover:scale-105">
+                </div>
+                
+                <div class="gallery-item col-span-1 md:col-span-2 overflow-hidden rounded-lg shadow-sm">
+                    <div class="video-container h-full">
+                        <img src="https://readdy.ai/api/search-image?query=AI%20research%20lab%20with%20advanced%20equipment%20and%20visualization%20displays.%20Scientists%20working%20with%20holographic%20interfaces%20showing%20neural%20network%20models.%20Clean%2C%20high-tech%20environment%20with%20blue%20and%20white%20color%20scheme.%20Multiple%20workstations%20with%20large%20monitors%20displaying%20data%20analytics.%20Modern%2C%20futuristic%20workspace%20with%20glass%20partitions.&width=800&height=500&seq=12&orientation=landscape" alt="Research Lab" class="w-full h-full object-cover">
+                        <div class="video-overlay">
+                            <div class="play-button">
+                                <div class="w-12 h-12 flex items-center justify-center text-secondary">
+                                    <i class="ri-play-fill ri-2x"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <section class="py-20 bg-white" id="values">
+        <div class="container mx-auto px-6">
+            <div class="flex flex-col md:flex-row items-center gap-12">
+                <div class="w-full md:w-1/2 values-image">
+                    <div class="relative">
+                        <div class="absolute -top-6 -right-6 w-24 h-24 bg-purple-100 rounded-lg z-0 values-shape-1"></div>
+                        <div class="absolute -bottom-6 -left-6 w-32 h-32 bg-blue-100 rounded-lg z-0 values-shape-2"></div>
+                        <img src="https://i.pinimg.com/736x/88/64/29/886429c195d0ff7ce8031d3a45da1559.jpg" alt="Our Values" class="w-full h-auto rounded-lg object-cover relative z-10">
+                    </div>
+                </div>
+                
+                <div class="w-full md:w-1/2 values-text">
+                    <h2 class="text-3xl md:text-4xl font-bold mb-6">Technology for the Better Future</h2>
+                    <p class="text-lg mb-8 text-gray-700"> it’s about impact</p>
+                    
+                    <div class="space-y-6">
+                        <div class="flex items-start">
+                            <div class="w-12 h-12 flex items-center justify-center text-secondary bg-blue-50 rounded-full mr-4 flex-shrink-0">
+                                <i class="ri-user-heart-line ri-lg"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-xl font-semibold mb-2">Smarter Conversations</h3>
+                                <p class="text-gray-700">AIQuick delivers natural, human-like interactions that understand context and intent.
+                                </p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start">
+                            <div class="w-12 h-12 flex items-center justify-center text-secondary bg-blue-50 rounded-full mr-4 flex-shrink-0">
+                                <i class="ri-shield-check-line ri-lg"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-xl font-semibold mb-2">Automating tasks</h3>
+                                <p class="text-gray-700">This allows businesses to focus on growth while reducing operational costs..</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start">
+                            <div class="w-12 h-12 flex items-center justify-center text-secondary bg-blue-50 rounded-full mr-4 flex-shrink-0">
+                                <i class="ri-global-line ri-lg"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-xl font-semibold mb-2"> intelligent solutions</h3>
+                                <p class="text-gray-700">AIQuick helps reduce unnecessary resource usage through smarter operations.
+                                </p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start">
+                            <div class="w-12 h-12 flex items-center justify-center text-secondary bg-blue-50 rounded-full mr-4 flex-shrink-0">
+                                <i class="ri-team-line ri-lg"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-xl font-semibold mb-2"> Advanced Technology</h3>
+                                <p class="text-gray-700">Our AI is designed to bring meaningful change across industries.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <footer class="main-footer">
+      <div class="footer-container">
+        <div class="footer-col">
+          <h4>Info</h4>
+          <ul>
+            <li>Formats</li>
+            <li>Compression</li>
+            <li>Pricing</li>
+            
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Getting Started</h4>
+          <ul>
+            <li>Introduction</li>
+            <li>Themes</li>
+            <li>Documentation</li>
+            
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>AI Insights</h4>
+          <ul>
+            <li>1. AI boosts personalization in apps</li>
+            <li>2. Machine learning aids predictions</li>
+            <li>3. Chatbots offer instant support</li>
+          
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Newsletter</h4>
+          <p>Subscribe to get updates, tips, and AI news.</p>
+          <form class="newsletter-form">
+            <input type="email" placeholder="Your email" />
+            <button type="submit">Subscribe</button>
+          </form>
+          <div class="social-icons">
+            <i class="fab fa-facebook-f"></i>
+            <i class="fab fa-instagram"></i>
+            <i class="fab fa-twitter"></i>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2025 Your Website | All Rights Reserved</p>
+      </div>
+    </footer>
+
+
+
+    
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Custom cursor
+            const cursor = document.querySelector('.custom-cursor');
+            
+            document.addEventListener('mousemove', function(e) {
+                cursor.style.left = e.clientX + 'px';
+                cursor.style.top = e.clientY + 'px';
+            });
+            
+            document.addEventListener('mousedown', function() {
+                cursor.style.transform = 'translate(-50%, -50%) scale(0.8)';
+            });
+            
+            document.addEventListener('mouseup', function() {
+                cursor.style.transform = 'translate(-50%, -50%) scale(1)';
+            });
+            
+            // Links and buttons hover effect
+            const interactiveElements = document.querySelectorAll('a, button');
+            
+            interactiveElements.forEach(el => {
+                el.addEventListener('mouseenter', function() {
+                    cursor.style.transform = 'translate(-50%, -50%) scale(1.5)';
+                    cursor.style.backgroundColor = 'rgba(37, 99, 235, 0.2)';
+                });
+                
+                el.addEventListener('mouseleave', function() {
+                    cursor.style.transform = 'translate(-50%, -50%) scale(1)';
+                    cursor.style.backgroundColor = 'rgba(37, 99, 235, 0.3)';
+                });
+            });
+        });
+        
+        document.addEventListener('DOMContentLoaded', function() {
+            // Progress bar
+            const progressBar = document.querySelector('.progress-bar-fill');
+            
+            window.addEventListener('scroll', function() {
+                const scrollTop = document.documentElement.scrollTop || document.body.scrollTop;
+                const scrollHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+                const scrollPercentage = (scrollTop / scrollHeight) * 100;
+                
+                progressBar.style.width = scrollPercentage + '%';
+            });
+            
+            // Back to top button
+            const backToTopButton = document.querySelector('.back-to-top');
+            
+            window.addEventListener('scroll', function() {
+                if (window.pageYOffset > 300) {
+                    backToTopButton.classList.remove('opacity-0', 'invisible');
+                    backToTopButton.classList.add('opacity-100', 'visible');
+                } else {
+                    backToTopButton.classList.remove('opacity-100', 'visible');
+                    backToTopButton.classList.add('opacity-0', 'invisible');
+                }
+            });
+            
+            backToTopButton.addEventListener('click', function(e) {
+                e.preventDefault();
+                window.scrollTo({
+                    top: 0,
+                    behavior: 'smooth'
+                });
+            });
+        });
+        
+        document.addEventListener('DOMContentLoaded', function() {
+            // Header scroll effect
+            const header = document.querySelector('header');
+            
+            window.addEventListener('scroll', function() {
+                if (window.pageYOffset > 50) {
+                    header.classList.add('shadow-md');
+                    header.style.padding = '0.75rem 0';
+                } else {
+                    header.classList.remove('shadow-md');
+                    header.style.padding = '1rem 0';
+                }
+            });
+            
+            // Counter animation
+            const counters = document.querySelectorAll('.achievement-counter');
+            
+            const startCounters = () => {
+                counters.forEach(counter => {
+                    const target = parseInt(counter.getAttribute('data-target'));
+                    const duration = 2000; // 2 seconds
+                    const increment = target / (duration / 16); // 60fps
+                    
+                    let current = 0;
+                    const updateCounter = () => {
+                        current += increment;
+                        if (current < target) {
+                            counter.textContent = Math.ceil(current);
+                            requestAnimationFrame(updateCounter);
+                        } else {
+                            counter.textContent = target;
+                        }
+                    };
+                    
+                    updateCounter();
+                });
+            };
+            
+            // Initialize GSAP ScrollTrigger
+            gsap.registerPlugin(ScrollTrigger);
+            
+            // Hero section animations
+            gsap.from('.text-reveal h1', {
+                opacity: 0,
+                y: 50,
+                duration: 1,
+                delay: 0.2
+            });
+            
+            gsap.from('.text-reveal p', {
+                opacity: 0,
+                y: 30,
+                duration: 1,
+                delay: 0.4
+            });
+            
+            gsap.from('.text-reveal .flex', {
+                opacity: 0,
+                y: 30,
+                duration: 1,
+                delay: 0.6
+            });
+            
+            // Mission section animations
+            gsap.from('.mission-text', {
+                scrollTrigger: {
+                    trigger: '#mission',
+                    start: 'top 80%'
+                },
+                opacity: 0,
+                x: -50,
+                duration: 1
+            });
+            
+            gsap.from('.mission-image', {
+                scrollTrigger: {
+                    trigger: '#mission',
+                    start: 'top 80%'
+                },
+                opacity: 0,
+                x: 50,
+                duration: 1
+            });
+            
+            gsap.from('.mission-shape-1', {
+                scrollTrigger: {
+                    trigger: '#mission',
+                    start: 'top 80%'
+                },
+                opacity: 0,
+                x: -20,
+                y: -20,
+                duration: 1.2,
+                delay: 0.3
+            });
+            
+            gsap.from('.mission-shape-2', {
+                scrollTrigger: {
+                    trigger: '#mission',
+                    start: 'top 80%'
+                },
+                opacity: 0,
+                x: 20,
+                y: 20,
+                duration: 1.2,
+                delay: 0.3
+            });
+            
+            // Achievements section animations
+            gsap.from('.achievements-header', {
+                scrollTrigger: {
+                    trigger: '#achievements',
+                    start: 'top 80%'
+                },
+                opacity: 0,
+                y: 30,
+                duration: 1
+            });
+            
+            gsap.from('.achievement-card', {
+                scrollTrigger: {
+                    trigger: '.achievement-card',
+                    start: 'top 80%'
+                },
+                opacity: 0,
+                y: 30,
+                duration: 0.8,
+                stagger: 0.2,
+                onComplete: startCounters
+            });
+            
+            gsap.from('.timeline-section', {
+                scrollTrigger: {
+                    trigger: '.timeline-section',
+                    start: 'top 80%'
+                },
+                opacity: 0,
+                y: 30,
+                duration: 1
+            });
+            
+            gsap.from('.timeline-item', {
+                scrollTrigger: {
+                    trigger: '.timeline',
+                    start: 'top 80%'
+                },
+                opacity: 0,
+                x: -30,
+                duration: 0.8,
+                stagger: 0.2
+            });
+            
+            // Team section animations
+            gsap.from('.team-header', {
+                scrollTrigger: {
+                    trigger: '#team',
+                    start: 'top 80%'
+                },
+                opacity: 0,
+                y: 30,
+                duration: 1
+            });
+            
+            gsap.from('.team-card', {
+                scrollTrigger: {
+                    trigger: '.team-card',
+                    start: 'top 80%'
+                },
+                opacity: 0,
+                y: 30,
+                duration: 0.8,
+                stagger: 0.2
+            });
+            
+            // Gallery section animations
+            gsap.from('.gallery-header', {
+                scrollTrigger: {
+                    trigger: '#gallery',
+                    start: 'top 80%'
+                },
+                opacity: 0,
+                y: 30,
+                duration: 1
+            });
+            
+            gsap.from('.gallery-item', {
+                scrollTrigger: {
+                    trigger: '.gallery-grid',
+                    start: 'top 80%'
+                },
+                opacity: 0,
+                y: 30,
+                duration: 0.8,
+                stagger: 0.2
+            });
+            
+            // Values section animations
+            gsap.from('.values-text', {
+                scrollTrigger: {
+                    trigger: '#values',
+                    start: 'top 80%'
+                },
+                opacity: 0,
+                x: 50,
+                duration: 1
+            });
+            
+            gsap.from('.values-image', {
+                scrollTrigger: {
+                    trigger: '#values',
+                    start: 'top 80%'
+                },
+                opacity: 0,
+                x: -50,
+                duration: 1
+            });
+            
+            gsap.from('.values-shape-1', {
+                scrollTrigger: {
+                    trigger: '#values',
+                    start: 'top 80%'
+                },
+                opacity: 0,
+                x: 20,
+                y: -20,
+                duration: 1.2,
+                delay: 0.3
+            });
+            
+            gsap.from('.values-shape-2', {
+                scrollTrigger: {
+                    trigger: '#values',
+                    start: 'top 80%'
+                },
+                opacity: 0,
+                x: -20,
+                y: 20,
+                duration: 1.2,
+                delay: 0.3
+            });
+            
+            // Contact section animations
+            gsap.from('.contact-header', {
+                scrollTrigger: {
+                    trigger: '#contact',
+                    start: 'top 80%'
+                },
+                opacity: 0,
+                y: 30,
+                duration: 1
+            });
+            
+            gsap.from('.contact-info', {
+                scrollTrigger: {
+                    trigger: '.contact-info',
+                    start: 'top 80%'
+                },
+                opacity: 0,
+                x: -30,
+                duration: 1
+            });
+            
+            gsap.from('.contact-form', {
+                scrollTrigger: {
+                    trigger: '.contact-form',
+                    start: 'top 80%'
+                },
+                opacity: 0,
+                x: 30,
+                duration: 1
+            });
+            
+            // Video play buttons
+            const playButtons = document.querySelectorAll('.play-button');
+            
+            playButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    alert('Video would play here in a real implementation');
+                });
+            });
+        });
+    </script>
+</body>
+</html>

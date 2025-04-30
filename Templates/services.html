@@ -1,0 +1,828 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Chatbot Home</title>
+</head>
+
+<body>
+ 
+    <style>
+
+       
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Outfit', sans-serif;
+      /* background: linear-gradient(135deg, #f3e7e9 0%, #e3eeff 100%); */
+      background-image: url(https://www.shutterstock.com/image-vector/abstract-grey-background-dynamic-circle-600nw-2516461845.jpg);
+      background-size: cover;
+      color: #222;
+      overflow-x: hidden;
+    }
+
+    .homee{
+        color: #0a0b0b;
+        text-decoration: none;
+        font-family:'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+        
+    }
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 50px;
+    }
+
+ 
+
+    
+    .controls {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+    }
+
+    .hero {
+      text-align: center;
+      padding: 80px 20px;
+      position: relative;
+    }
+
+    .hero h1 {
+      font-size: 65px;
+      background: linear-gradient(90deg, #3f3d56, #3b3b98);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 20px;
+    }
+
+    .hero p {
+      color: #666;
+      margin-bottom: 30px;
+    }
+
+    .generate-box {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 10px;
+      background: #fff;
+      padding: 10px 20px;
+      border-radius: 30px;
+      width: fit-content;
+      margin: 0 auto 20px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+    }
+
+    .generate-box input {
+      border: none;
+      outline: none;
+      padding: 10px;
+      font-size: 1rem;
+      width: 300px;
+    }
+
+    .generate-box button {
+      background: #000;
+      color: #fff;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 20px;
+      cursor: pointer;
+    }
+
+    .tags {
+      display: flex;
+      justify-content: center;
+      gap: 15px;
+      margin-bottom: 60px;
+      flex-wrap: wrap;
+    }
+
+    .tags span {
+      background: #eee;
+      padding: 8px 16px;
+      border-radius: 20px;
+      font-size: 0.9rem;
+    }
+
+    .circle-img {
+      position: absolute;
+      border-radius: 50%;
+      overflow: hidden;
+      border: 5px solid white;
+    }
+
+    .circle-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .partners {
+      display: flex;
+      justify-content: center;
+      gap: 40px;
+
+      flex-wrap: wrap;
+      opacity: 0.7;
+    }
+
+    .partners img {
+      height: 40px;
+    }
+ 
+    /* From Uiverse.io by alexmaracinaru */ 
+.cta {
+    position: relative;
+    margin: auto;
+    padding: 12px 18px;
+    transition: all 0.2s ease;
+    border: none;
+    background: none;
+    cursor: pointer;
+  }
+  
+  .cta:before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    display: block;
+    border-radius: 50px;
+    background: #8ba8b1;
+    width: 45px;
+    height: 45px;
+    transition: all 0.3s ease;
+  }
+  
+  .cta span {
+    position: relative;
+    font-family: "Ubuntu", sans-serif;
+    font-size: 18px;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    color: #080909;
+  }
+  
+  .cta svg {
+    position: relative;
+    top: 0;
+    margin-left: 10px;
+    fill: none;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke: #234567;
+    stroke-width: 2;
+    transform: translateX(-5px);
+    transition: all 0.3s ease;
+  }
+  
+  .cta:hover:before {
+    width: 100%;
+    background: #b1dae7;
+  }
+  
+  .cta:hover svg {
+    transform: translateX(0);
+  }
+  
+  .cta:active {
+    transform: scale(0.95);
+  }
+
+  
+.blue{
+    height: 300px;
+    width: 60%;
+    border-radius: 300px;
+}
+.blue:hover{
+  margin-top: 60px;
+    height: 500px;
+    width: 100%;
+}
+
+
+
+  .ai2{
+    display: flex;
+  }
+
+  .our{
+    color: rgb(187, 56, 78);
+  }
+
+  .ourt{
+    font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+
+  }
+
+  /* .second{
+    background-image: url(https://www.shutterstock.com/image-vector/abstract-grey-background-dynamic-circle-600nw-2516461845.jpg);
+    background-size: cover;
+  } */
+
+
+
+  
+
+    h4 {
+      font-size: 2.5rem;
+      margin-bottom: 10px;
+    }
+
+    .how{
+        font-size: 46px;
+    }
+    p.subtitle {
+      color: #888;
+      margin-bottom: 40px;
+    }
+
+    .cards-container {
+      display: flex;
+      justify-content: center;
+      gap: 30px;
+      flex-wrap: wrap;
+    }
+
+    .card {
+      background: linear-gradient(to bottom right, #fbe4ff, #f3e5f5);
+      border-radius: 20px;
+      padding: 20px 20px;
+      width: 280px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      animation: fadeInUp 1s ease forwards;
+      opacity: 0;
+    }
+
+    .card:nth-child(1) { animation-delay: 0.2s; }
+    .card:nth-child(2) { animation-delay: 0.4s; }
+    .card:nth-child(3) { animation-delay: 0.6s; }
+
+    .card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+    }
+
+    .card img {
+      width: 100%;
+      max-height: 250px;
+      object-fit: contain;
+      margin-bottom: 20px;
+    }
+
+    .card h3 {
+      font-size: 1.2rem;
+      margin-bottom: 10px;
+      color: #111;
+    }
+
+    .card p {
+      color: #555;
+      font-size: 0.95rem;
+    }
+
+    @keyframes fadeInUp {
+      0% {
+        transform: translateY(30px);
+        opacity: 0;
+      }
+      100% {
+        transform: translateY(0);
+        opacity: 1;
+      }
+    }
+ 
+   
+      
+      .container {
+        padding: 20px;
+        
+      }
+      
+      h1 {
+        font-size: 2.5rem;
+        font-weight: 700;
+        color: #1f1f1f;
+        margin-bottom: 40px;
+      }
+      
+      h1 span {
+        display: block;
+        margin-top: 10px;
+      }
+      
+      .button-grid {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 20px;
+      }
+      
+      .button {
+        background: white;
+        border: 2px solid;
+        border-image: linear-gradient(to right, #6a11cb, #2575fc) 1;
+        padding: 14px 24px;
+        border-radius: 12px;
+        font-size: 16px;
+        cursor: pointer;
+        min-width: 240px;
+        transition: all 0.3s ease;
+      }
+      
+      .button:hover {
+        background: linear-gradient(to right, #6a11cb, #2575fc);
+        color: white;
+      }
+      
+
+  
+    .containerr {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        padding: 120px;
+    }
+    
+    .content {
+        flex: 1;
+        max-width: 500px;
+    }
+    
+    h1 {
+        font-size: 2.5em;
+        color: #333;
+    }
+    
+    ul {
+        list-style-type: none;
+        padding: 0;
+    }
+    
+    ul li {
+        font-size: 1.2em;
+        margin: 10px 0;
+    }
+    
+  
+    .containerr {
+        display: flex; /* Flexbox enable karne ke liye */
+        align-items: center; /* Image aur text vertically center honge */
+        justify-content: space-between; /* Dono ko alag-alag rakhne ke liye */
+    }
+    .images{
+      height: 200px;
+      
+    
+    }
+    .animated-text {
+        font-size: 2em;
+        color: #ff5733;
+        
+        animation: aiEffect 2s infinite alternate;
+    }
+    
+    @keyframes aiEffect {
+        0% { transform: scale(1); color: #ff5733; }
+        100% { transform: scale(1.2); color: #33ff57; }
+    }
+    video {
+        width: 400px; /* Apni zaroorat ke mutabiq set karein */
+        height: 500px;
+        animation: floatEffect 3s infinite alternate; /* Animation enable karne ke liye */
+    }
+    
+    @keyframes floatEffect {
+        0% { transform: translateY(0px); }
+        100% { transform: translateY(10px); } /* Video halki si floating effect lega */
+    }
+
+    /* ### */
+
+    
+
+     
+        .footer {
+            background: linear-gradient(to right, white, blue);
+            color: black;
+            text-align: center;
+            padding: 20px;
+            position: fixed;
+            bottom: 0;
+            width: 100%;
+            transition: all 0.3s ease-in-out;
+            
+        }
+        .footer:hover {
+            background: linear-gradient(to right, black, blue);
+            color: white;
+            transform: scale(1.05);
+        }
+
+
+        .robot-container {
+            position: fixed;
+            right: -200px; /* Initially off-screen */
+            bottom: 80px;
+            width: 220px;
+            height: 400px;
+            transition: right 1.8s ease-in-out;
+        }
+
+        .robot-container img {
+            width: 350px;
+            height: auto;
+        }
+
+
+
+
+        /* 33333333333 */
+  .one{
+    height: 350px;
+     width: 100%;
+  }
+
+
+  footer {
+    background: linear-gradient(to right, black, blue);
+    color: white;
+    padding: 20px;
+    text-align: center;
+    font-family: "Arial", sans-serif;
+  }
+  
+  .footer-container {
+    max-width: 1000px;
+    margin: auto;
+  }
+  
+  .logoo {
+    font-size: 50px;
+    font-weight: bold;
+  }
+  
+  .social-links {
+    list-style: none;
+    padding: 0;
+  }
+  
+  .social-links li {
+    display: inline;
+    margin: 0 10px;
+  }
+  
+  .social-links a {
+    color: white;
+    font-size: 20px;
+    transition: transform 0.3s ease;
+  }
+  
+  .social-links a:hover {
+    transform: scale(1.2);
+  }
+  
+  #scrollTop {
+    background-color: white;
+    color: blue;
+    border: none;
+    padding: 10px 15px;
+    cursor: pointer;
+    margin-top: 10px;
+    border-radius: 5px;
+    font-weight: bold;
+  }
+  
+  #scrollTop:hover {
+    background-color: lightgray;
+  }
+
+
+/* 
+  .testimonial-section {
+    padding: 4rem 2rem;
+    text-align: center;
+    background: linear-gradient(135deg, #f5f7fa, #e4ecf3);
+    border-radius: 1.5rem;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.1);
+    max-width: 800px;
+    margin: 4rem auto;
+    height: 300px;
+  }
+  
+  .testimonial-section .quote {
+    font-size: 1.8rem;
+    font-weight: 600;
+    color: #333;
+    margin-bottom: 1rem;
+  }
+  
+  .testimonial-section .subtext {
+    font-size: 1rem;
+    color: #777;
+    margin-bottom: 2rem;
+  }
+  
+  .testimonial-section .awards {
+    display: flex;
+    justify-content: center;
+    gap: 2rem;
+    margin-bottom: 2rem;
+    flex-wrap: wrap;
+  }
+  
+  .testimonial-section .award {
+    background: #fff;
+    padding: 1rem 1.5rem;
+    border-radius: 1rem;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.05);
+    transition: transform 0.3s ease;
+  }
+  
+  .testimonial-section .award:hover {
+    transform: translateY(-5px);
+  }
+  
+  .testimonial-section .laurel {
+    font-size: 1.5rem;
+  }
+  
+  .testimonial-section .label {
+    font-weight: 500;
+    color: #444;
+  }
+  
+  .testimonial-section .rank {
+    font-size: 1.2rem;
+    color: #1a73e8;
+    font-weight: bold;
+  }
+  
+  .testimonial-section .cta-btn {
+    background-color: #1a73e8;
+    color: #fff;
+    padding: 0.8rem 2rem;
+    border: none;
+    border-radius: 999px;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+  }
+  
+  .testimonial-section .cta-btn:hover {
+    background-color: #155ab6;
+    transform: scale(1.05);
+  }
+   */
+
+
+
+   
+
+.scroll{
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    
+}
+
+.block{
+    border-radius: 180px;
+    height: 200px;
+    width: 100%;
+    margin: 50px;
+    /* box-shadow: 0 0 5px black inset;  */
+}
+
+
+/* .block:nth-child(1){
+    background-color: rgba(205, 201, 198, 0.937);
+  
+}
+.block:nth-child(2){
+  background-color: rgba(205, 201, 198, 0.937);    width: 300px;
+}
+.block:nth-child(3){
+  background-color: rgba(205, 201, 198, 0.937);}
+
+.block:nth-child(4){
+  background-color: rgba(205, 201, 198, 0.937);
+    width: 800px;
+    height: 150px;
+} */
+@keyframes appear{
+    from{
+        opacity: 0;
+        scale:0.4;
+    }
+
+    to{
+        opacity: 1;
+        scale: 1;
+    }
+}
+
+.block{
+    animation: appear 5s linear;
+    animation-timeline:view();
+    animation-range: entry 0% cover 40%;
+}
+        
+        .hh{
+            font-size: 20px;
+            color: #000;
+            text-decoration: none;
+            gap: 20px;
+        }
+
+        .hh a{
+            text-decoration: none;
+            color: black;
+            padding: 10px 20px;
+            border-radius: 5px;
+            transition: background-color 0.3s ease;
+            font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+            
+        }
+        .hh a:hover {
+            background-color: #ddd;
+        }
+        .aa{
+            color: #000;
+        }
+        .aa:hover{
+            color: #fff;
+        }
+            .aa:hover{
+                background-color: #ddd;
+            }
+        
+        .create{
+            font-size: 10px;
+            color: #000;
+            text-decoration: none;
+            font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+        }  
+
+    </style>
+
+
+    
+    <header>
+        <div class="logoo">Aivio</div>
+         <div class="hh">
+        <a class="hh">Home</a>
+        <a c;ass="aa" href=" {% url 'about'%}">About</a>
+        <a href=" {% url 'services'%}">services</a>
+        <a href=" {% url 'contact'%}">Contact</a>
+       
+    </div>
+        <div class="controls">
+          <button class="cta">
+            <span>  <li ><a href="C:\Users\amrit\Desktop\ai\login.html">login</a></span>
+            <svg width="15px" height="10px" viewBox="0 0 13 10">
+              <path d="M1,5 L11,5"></path>
+              <polyline points="8 1 12 5 8 9"></polyline>
+            </svg>
+          </button>
+    
+    
+        </div>
+      </header>
+      <section class="hero">
+        <section class="hero">
+          <div class="robot-container" id="robot">
+               <img src="static/robot.png" alt="AI Robot">
+           </div>
+       
+           <script>
+               setTimeout(function () {
+                   document.getElementById('robot').style.right = '80px'; // Slide in effect after 2 sec
+               }, 8000);
+           </script>
+     
+
+         <br><br>
+         <h1 class="create"> Aivio is your AI  design <br> AI brings ideas to life. </h1>
+         <p>Turn your thoughts into visuals with the magic of AI. </p>
+       
+       
+
+       
+         <div class="generate-box">
+           <input type="text" id="promptInput" placeholder="Describe what you want or list a tag below" />
+           <button onclick="generate()">Generate</button>
+         </div>
+       
+         <div class="tags">
+           <span onclick="useTag('Dreams')">Dreams</span>
+           <span onclick="useTag('Robots')">Robots</span>
+           <span onclick="useTag('Strangers')">Strangers</span>
+           <span onclick="useTag('Skulls')">Skulls</span>
+           <span onclick="useTag('Space')">Space</span>
+         </div>
+       <!-- Sample floating images -->
+   
+        
+       <div>  
+        <video class="blue" src="https://media.istockphoto.com/id/2156653048/video/filing-documents-artificial-intelligence-digitization-file-folder-document-data-technology.mp4?s=mp4-480x480-is&k=20&c=5xBbHoNy2LubrAuiyNn-aju6L3TcsoOGMUVW-2KhgBk=" autoplay muted>  
+        </video>
+      </div> 
+        
+     
+      <section>
+<br><br><br>
+        <div class="container">
+          <h4>Be a  <span style="color: rgb(22, 59, 194);">Creative Superhero with AI </span>  and <br><span>achieve results quickly!</span></h4><br>
+          <div class="button-grid">
+            <div class="button">💬 Chat with AI</div>
+            <div class="button">🖼️ Generate AI Image</div>
+            <div class="button">🎤 Generate AI Voice</div>
+            <div class="button">🎬 Make Video with AI</div>
+            <div class="button">🎨 Create a Logo</div>
+            <div class="button">📝 Write Video Script with AI</div>
+            <div class="button">🔁 Face Swap using AI</div>
+          </div>
+        </div>
+      </section>
+  <br><br><br>
+      
+  
+    
+   <section>
+    <h2 class="how">How it works?</h2>
+    <p class="subtitle">A quick and easy 3-step process to bring your ideas to life.</p>
+
+    <div class="cards-container">
+      <div class="card">
+        <img
+          src="https://media.istockphoto.com/id/1915688605/photo/ai-chatbot-artificial-intelligence-concept.jpg?s=612x612&w=0&k=20&c=Ke9dYXjCXnKPK-WhZeYSlGon8idM_FXkxWvzted0TV4="
+          alt="Step 1">
+        <h3>Provide Brief Information</h3>
+        <p>Hey! Quick info: “Provide Brief” introduction that needs a short description.</p>
+      </div>
+      <div class="card">
+        <img src="https://images.pexels.com/photos/8566464/pexels-photo-8566464.jpeg?auto=compress&cs=tinysrgb&w=600"
+          alt="Step 2">
+        <h3>Choose Your Concept.</h3>
+        <p>“Choose Your Concept” – pick a creative direction for your project.</p>
+      </div>
+      <div class="card">
+        <img
+          src="https://media.istockphoto.com/id/988513480/photo/aerial-view-of-illuminated-city-buildings-at-night.jpg?s=612x612&w=0&k=20&c=HntkJKIUpD-YKuShkzZd0Jj1Hsbo-jkkUpnoFZO11yI="
+          alt="Step 3">
+        <h3>Quick Image Creation</h3>
+        <p>“Creating visuals on the fly with ease and speed” Quick Image Creation</p>
+      </div>
+    </div>
+
+ 
+</body>
+<script>
+  const apiKey = 'AIzaSyBadMi1lEPjPSdPiFo37BbjltMK501Q5WQ';
+
+  function useTag(tag) {
+    document.getElementById('promptInput').value = tag;
+  }
+
+  async function generate() {
+    const prompt = document.getElementById('promptInput').value;
+    const outputDiv = document.getElementById('output');
+    outputDiv.innerText = 'Generating...';
+
+    try {
+      const response = await fetch('https://generativelanguage.googleapis.com/v1beta/models/gemini-pro:generateContent?key=' + apiKey, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({
+          contents: [{
+            parts: [{ text: prompt }]
+          }]
+        })
+      });
+
+      const data = await response.json();
+      const text = data.candidates?.[0]?.content?.parts?.[0]?.text || 'No response received.';
+      outputDiv.innerText = text;
+    } catch (err) {
+      outputDiv.innerText = 'Error: ' + err.message;
+    }
+  }
+</script>
+</html> 
+{% comment %} ....................................................................................................................................... {% endcomment %}
+
+
